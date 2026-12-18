@@ -1,6 +1,6 @@
 ---
 name: glia
-description: Operar a Glia (organizador de projetos da equipe) pelo servidor MCP glia — tarefas (listar, executar, subtarefas, comentar, mover, dependências), projetos e fases de roadmap, colunas do Kanban, anotações, portal de sugestões (link público, triagem, converter em tarefa), chat da equipe, notificações, convites e membros, e a busca geral. Use quando o usuário citar a Glia, um projeto/tarefa dela (códigos como IC-25) ou pedir para "conectar na Glia", "pegar as tarefas do projeto X", "criar um projeto", "anotar no projeto", "me passa o link do portal de melhorias", "manda no chat" ou "convidar alguém".
+description: Operar a Glia (organizador de projetos da equipe) pelo servidor MCP glia — tarefas (listar, executar, subtarefas, comentar, mover, dependências), projetos e fases de roadmap, colunas do Kanban, anotações, portal de sugestões (link público, triagem, converter em tarefa), notificações, convites e membros, e a busca geral. Use quando o usuário citar a Glia, um projeto/tarefa dela (códigos como IC-25) ou pedir para "conectar na Glia", "pegar as tarefas do projeto X", "criar um projeto", "anotar no projeto", "me passa o link do portal de melhorias" ou "convidar alguém".
 ---
 
 # Glia pelo MCP
@@ -20,10 +20,9 @@ Sem as tools do servidor `glia` na sessão? O plugin não está instalado: peça
 ## Vocabulário
 
 - **Workspace** = a equipe. **Projeto** tem sigla (`IC`), colunas do Kanban (ex. A Fazer → Em Andamento → Revisão → Concluído) e, às vezes, **fases** de roadmap.
-- **Tarefa** tem código público `SIGLA-NÚMERO` (`IC-25`) — cite sempre assim. Tem coluna, prioridade (baixa/média/alta), prazo, responsáveis (vários), **subtarefas** (checklist) e **comentários** (chat da tarefa).
+- **Tarefa** tem código público `SIGLA-NÚMERO` (`IC-25`) — cite sempre assim. Tem coluna, prioridade (baixa/média/alta), prazo, responsáveis (vários), **subtarefas** (checklist) e **comentários** (a conversa da tarefa).
 - **Sugestão** = ideia/melhoria no **portal de sugestões** do projeto (a "esteira de melhorias", aba Melhorias): um link público onde testadores sugerem e votam sem entrar na workspace. O time tria depois. Não é tarefa.
 - **Anotação** = post-it da aba Anotações do projeto (atas, decisões, requisitos), em Markdown.
-- **Chat** = o chat geral da workspace e um canal por projeto (com threads e figurinhas).
 
 ## O roteiro (siga nesta ordem)
 
@@ -62,23 +61,22 @@ Sem as tools do servidor `glia` na sessão? O plugin não está instalado: peça
 
 ## Status compartilhado (painel público, sem login)
 
-- **O link para fora da equipe**: `status_compartilhado` com `ativo: true` põe o projeto no painel público de status da workspace (cria o link na primeira vez) e devolve o endereço do painel e do cronograma do projeto. Quem abre vê nome, descrição, fim previsto e as fases com datas, progresso e entregáveis — nunca tarefas, responsáveis, chat ou anotações. `ativo: false` tira o projeto do painel na hora; sem `ativo`, só consulta (e republica o retrato se já estiver ligado).
+- **O link para fora da equipe**: `status_compartilhado` com `ativo: true` põe o projeto no painel público de status da workspace (cria o link na primeira vez) e devolve o endereço do painel e do cronograma do projeto. Quem abre vê nome, descrição, fim previsto e as fases com datas, progresso e entregáveis — nunca tarefas, responsáveis, comentários ou anotações. `ativo: false` tira o projeto do painel na hora; sem `ativo`, só consulta (e republica o retrato se já estiver ligado).
 - **"No prazo" ou "atrasado"** no painel sai do `fim_previsto` do projeto (AAAA-MM-DD). Sem ele vale o fim da última fase — defina a data quando o usuário souber a promessa do projeto.
 
-## Anotações, chat e equipe
+## Anotações e equipe
 
 - **Anotações**: `listar_anotacoes` (de um projeto ou de todos, com `busca`), `ver_anotacao`, `criar_anotacao`, `atualizar_anotacao` (`acrescentar` adiciona ao fim — bom para atas; `conteudo` substitui tudo), `excluir_anotacao`. **Prazo de revisão**: `criar_anotacao`/`atualizar_anotacao` aceitam `prazo` (AAAA-MM-DD; `null` tira) e `avisar_uid` (quem recebe o aviso; padrão: o usuário). No dia, a Glia manda a notificação "revisar anotação" — é o jeito de atender "anota isso para eu ver amanhã". Prazo de hoje avisa na hora.
-- **Chat**: `ler_chat` (geral ou `canal` do projeto; `thread` abre as respostas) → `enviar_mensagem` (`@Nome` avisa a pessoa, `@todos` a workspace, `IC-25` no texto vira citação da tarefa; `responder_a` cita uma fala, `thread` responde dentro dela). `editar_mensagem`/`apagar_mensagem` só nas suas. `criar_tarefa_da_mensagem` transforma uma fala em tarefa e avisa o autor. Escrever no chat fala com a equipe: confirme o texto com o usuário antes de mandar.
-- **Reações**: `reagir` com figurinha (joinha, amei, haha, festa, uau, chorei, nogas, feito) no cartão da tarefa, num comentário ou numa mensagem do chat.
+- **Reações**: `reagir` com figurinha (joinha, amei, haha, festa, uau, chorei, nogas, feito) no cartão da tarefa ou num comentário dela.
 - **Notificações**: `listar_notificacoes` (o sino; só não lidas por padrão) e `marcar_notificacoes_lidas`. Bom começo para "o que preciso ver hoje?" — inclui as anotações cujo prazo chegou, com o link `/a/{id}` que abre a nota; avise o usuário delas.
 - **Equipe** (só dono/admin): `convidar_pessoa` devolve um link de convite (7 dias, uma pessoa), `listar_convites`, `revogar_convite`, `gerenciar_membro` (papel admin/membro ou remover), `renomear_workspace`.
-- **Achar qualquer coisa**: `buscar` procura em projetos, tarefas, anotações, chat e sugestões de uma vez; `buscar_tarefas` filtra tarefas da workspace inteira por responsável, atrasadas, prazo, prioridade, tag.
+- **Achar qualquer coisa**: `buscar` procura em projetos, tarefas, anotações e sugestões de uma vez; `buscar_tarefas` filtra tarefas da workspace inteira por responsável, atrasadas, prazo, prioridade, tag.
 
 Tudo que é apagado (tarefa, anotação, sugestão, mensagem, projeto) **não tem lixeira**: confirme com o usuário antes. Toda resposta traz o link da Glia para a pessoa conferir — repasse-o.
 
 **Gaste pouco.** Agrupe escritas (`criar_tarefas`, `tarefas_em_lote`), leia a fila uma vez (`listar_tarefas` já traz coluna, responsáveis, prazo e subtarefas), não abra `ver_tarefa` de tarefa em que não vai mexer e não releia para conferir o que acabou de gravar — a resposta da tool já diz o que mudou.
 
-**Não consulte a Glia em loop.** Nada de ficar "de olho" esperando tarefa nova, notificação ou resposta no chat, nem de repetir a mesma listagem para ver se mudou: cada consulta gasta a cota diária de leituras da equipe inteira, e quando ela acaba a Glia sai do ar para todo mundo até o dia seguinte. O servidor recusa rajadas e a mesma consulta repetida; se uma tool responder "Limite de uso da Glia", pare e diga ao usuário o que estava tentando fazer.
+**Não consulte a Glia em loop.** Nada de ficar "de olho" esperando tarefa nova, notificação ou comentário, nem de repetir a mesma listagem para ver se mudou: cada consulta gasta a cota diária de leituras da equipe inteira, e quando ela acaba a Glia sai do ar para todo mundo até o dia seguinte. O servidor recusa rajadas e a mesma consulta repetida; se uma tool responder "Limite de uso da Glia", pare e diga ao usuário o que estava tentando fazer.
 
 ## Referências rápidas
 
@@ -117,6 +115,5 @@ Datas são `AAAA-MM-DD`. Pessoas podem ser referidas por nome, e-mail ou `"eu"`.
 - "Tria as sugestões do Integração: responde as duplicadas e converte a mais votada em tarefa."
 - "Anota no projeto a ata da reunião de hoje."
 - "Anota x, y e z no projeto Portal para eu ver amanhã."
-- "Avisa o Bruno no chat do projeto que a IC-25 subiu."
 - "O que eu tenho de prazo esta semana?"
 - "Gera um convite de admin para a workspace."

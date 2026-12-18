@@ -113,7 +113,7 @@ var VERSION, HOSTING_ORIGIN, flags, EMULATOR, carregada, arquivoCache;
 var init_config = __esm({
   "mcp/src/config.ts"() {
     "use strict";
-    VERSION = "0.6.0";
+    VERSION = "0.7.0";
     HOSTING_ORIGIN = "https://spacetask-d20d2.web.app";
     flags = {
       /** Liga nos emuladores locais (auth :9099, firestore :8080) em vez do projeto real. */
@@ -2246,11 +2246,11 @@ async function _performSignInRequest(auth2, method, path3, request, customErrorM
   return serverResponse;
 }
 function _getFinalTarget(auth2, host, path3, query2) {
-  const base3 = `${host}${path3}?${query2}`;
+  const base2 = `${host}${path3}?${query2}`;
   if (!auth2.config.emulator) {
-    return `${auth2.config.apiScheme}://${base3}`;
+    return `${auth2.config.apiScheme}://${base2}`;
   }
-  return _emulatorUrl(auth2.config, base3);
+  return _emulatorUrl(auth2.config, base2);
 }
 function _parseEnforcementState(enforcementStateStr) {
   switch (enforcementStateStr) {
@@ -7488,9 +7488,6 @@ function arrayUnion(...elements) {
 function arrayRemove(...elements) {
   return new ArrayRemoveFieldValueImpl("arrayRemove", elements);
 }
-function increment(n) {
-  return new NumericIncrementFieldValueImpl("increment", n);
-}
 function validateReference(documentRef, firestore) {
   documentRef = getModularInstance(documentRef);
   if (documentRef.firestore !== firestore) {
@@ -7532,7 +7529,7 @@ function runTransaction(firestore, updateFunction, options) {
   new TransactionRunner(newAsyncQueue(), datastore, optionsWithDefaults, (internalTransaction) => updateFunction(new Transaction(firestore, internalTransaction)), deferred).run();
   return deferred.promise;
 }
-var version$12, User, version4, SDK_VERSION2, logClient2, Code, FirestoreError, Deferred2, OAuthToken, EmptyAuthCredentialsProvider, EmulatorAuthCredentialsProvider, LiteAuthCredentialsProvider, FirstPartyToken, FirstPartyAuthCredentialsProvider, AppCheckToken, LiteAppCheckTokenProvider, DatabaseInfo, DEFAULT_DATABASE_NAME, DatabaseId, DOCUMENT_KEY_NAME, BasePath, ResourcePath, identifierRegExp, FieldPath$1, DocumentKey, lastUniqueDebugId, LOG_TAG$3, RPC_NAME_URL_MAPPING, RPC_URL_VERSION, RestConnection, RpcCode, FetchConnection, AutoId, ByteString, ISO_TIMESTAMP_REG_EXP, MIN_SECONDS, MS_TO_NANOS, Timestamp, SERVER_TIMESTAMP_SENTINEL, TYPE_KEY$1, PREVIOUS_VALUE_KEY, LOCAL_WRITE_TIME_KEY, TYPE_KEY, MAX_VALUE_TYPE, MAX_VALUE, VECTOR_VALUE_SENTINEL, VECTOR_MAP_VECTORS_KEY, Bound, Filter, FieldFilter, CompositeFilter, KeyFieldFilter, KeyFieldInFilter, KeyFieldNotInFilter, ArrayContainsFilter, InFilter, NotInFilter, ArrayContainsAnyFilter, OrderBy, SnapshotVersion, SortedMap, SortedMapIterator, LLRBNode, LLRBEmptyNode, SortedSet, SortedSetIterator, FieldMask, ObjectValue, MutableDocument, TargetImpl, QueryImpl, TransformOperation, ServerTimestampTransform, ArrayUnionTransformOperation, ArrayRemoveTransformOperation, NumericIncrementTransformOperation, FieldTransform, Precondition, Mutation, SetMutation, PatchMutation, DeleteMutation, VerifyMutation, DIRECTIONS, OPERATORS, COMPOSITE_OPERATORS, JsonProtoSerializer, LOG_TAG$2, DEFAULT_BACKOFF_INITIAL_DELAY_MS, DEFAULT_BACKOFF_FACTOR, DEFAULT_BACKOFF_MAX_DELAY_MS, ExponentialBackoff, Datastore, DatastoreImpl, LOG_TAG$1, datastoreInstances, LRU_COLLECTION_DISABLED, LRU_DEFAULT_CACHE_SIZE_BYTES, LRU_MINIMUM_CACHE_SIZE_BYTES, DEFAULT_HOST, DEFAULT_SSL, MIN_LONG_POLLING_TIMEOUT_SECONDS, MAX_LONG_POLLING_TIMEOUT_SECONDS, DEFAULT_AUTO_DETECT_LONG_POLLING, FirestoreSettingsImpl, Firestore, Query, DocumentReference, CollectionReference, Bytes, FieldPath, FieldValue, GeoPoint, VectorValue, RESERVED_FIELD_REGEX, ParsedSetData, ParsedUpdateData, ParseContextImpl, UserDataReader, DeleteFieldValueImpl, ServerTimestampFieldValueImpl, ArrayUnionFieldValueImpl, ArrayRemoveFieldValueImpl, NumericIncrementFieldValueImpl, FIELD_PATH_RESERVED, DocumentSnapshot, QueryDocumentSnapshot, QuerySnapshot, AppliableConstraint, QueryConstraint, QueryFieldFilterConstraint, QueryCompositeFilterConstraint, QueryOrderByConstraint, QueryLimitConstraint, AbstractUserDataWriter, LiteUserDataWriter, WriteBatch, DEFAULT_TRANSACTION_OPTIONS, Transaction$1, TransactionRunner, DelayedOperation, LOG_TAG, AsyncQueueImpl, Transaction;
+var version$12, User, version4, SDK_VERSION2, logClient2, Code, FirestoreError, Deferred2, OAuthToken, EmptyAuthCredentialsProvider, EmulatorAuthCredentialsProvider, LiteAuthCredentialsProvider, FirstPartyToken, FirstPartyAuthCredentialsProvider, AppCheckToken, LiteAppCheckTokenProvider, DatabaseInfo, DEFAULT_DATABASE_NAME, DatabaseId, DOCUMENT_KEY_NAME, BasePath, ResourcePath, identifierRegExp, FieldPath$1, DocumentKey, lastUniqueDebugId, LOG_TAG$3, RPC_NAME_URL_MAPPING, RPC_URL_VERSION, RestConnection, RpcCode, FetchConnection, AutoId, ByteString, ISO_TIMESTAMP_REG_EXP, MIN_SECONDS, MS_TO_NANOS, Timestamp, SERVER_TIMESTAMP_SENTINEL, TYPE_KEY$1, PREVIOUS_VALUE_KEY, LOCAL_WRITE_TIME_KEY, TYPE_KEY, MAX_VALUE_TYPE, MAX_VALUE, VECTOR_VALUE_SENTINEL, VECTOR_MAP_VECTORS_KEY, Bound, Filter, FieldFilter, CompositeFilter, KeyFieldFilter, KeyFieldInFilter, KeyFieldNotInFilter, ArrayContainsFilter, InFilter, NotInFilter, ArrayContainsAnyFilter, OrderBy, SnapshotVersion, SortedMap, SortedMapIterator, LLRBNode, LLRBEmptyNode, SortedSet, SortedSetIterator, FieldMask, ObjectValue, MutableDocument, TargetImpl, QueryImpl, TransformOperation, ServerTimestampTransform, ArrayUnionTransformOperation, ArrayRemoveTransformOperation, NumericIncrementTransformOperation, FieldTransform, Precondition, Mutation, SetMutation, PatchMutation, DeleteMutation, VerifyMutation, DIRECTIONS, OPERATORS, COMPOSITE_OPERATORS, JsonProtoSerializer, LOG_TAG$2, DEFAULT_BACKOFF_INITIAL_DELAY_MS, DEFAULT_BACKOFF_FACTOR, DEFAULT_BACKOFF_MAX_DELAY_MS, ExponentialBackoff, Datastore, DatastoreImpl, LOG_TAG$1, datastoreInstances, LRU_COLLECTION_DISABLED, LRU_DEFAULT_CACHE_SIZE_BYTES, LRU_MINIMUM_CACHE_SIZE_BYTES, DEFAULT_HOST, DEFAULT_SSL, MIN_LONG_POLLING_TIMEOUT_SECONDS, MAX_LONG_POLLING_TIMEOUT_SECONDS, DEFAULT_AUTO_DETECT_LONG_POLLING, FirestoreSettingsImpl, Firestore, Query, DocumentReference, CollectionReference, Bytes, FieldPath, FieldValue, GeoPoint, VectorValue, RESERVED_FIELD_REGEX, ParsedSetData, ParsedUpdateData, ParseContextImpl, UserDataReader, DeleteFieldValueImpl, ServerTimestampFieldValueImpl, ArrayUnionFieldValueImpl, ArrayRemoveFieldValueImpl, FIELD_PATH_RESERVED, DocumentSnapshot, QueryDocumentSnapshot, QuerySnapshot, AppliableConstraint, QueryConstraint, QueryFieldFilterConstraint, QueryCompositeFilterConstraint, QueryOrderByConstraint, QueryLimitConstraint, AbstractUserDataWriter, LiteUserDataWriter, WriteBatch, DEFAULT_TRANSACTION_OPTIONS, Transaction$1, TransactionRunner, DelayedOperation, LOG_TAG, AsyncQueueImpl, Transaction;
 var init_index_node = __esm({
   "node_modules/@firebase/firestore/dist/lite/index.node.mjs"() {
     init_index_esm20173();
@@ -10499,19 +10496,6 @@ var init_index_node = __esm({
         return other instanceof _ArrayRemoveFieldValueImpl && deepEqual(this._elements, other._elements);
       }
     };
-    NumericIncrementFieldValueImpl = class _NumericIncrementFieldValueImpl extends FieldValue {
-      constructor(methodName, _operand) {
-        super(methodName);
-        this._operand = _operand;
-      }
-      _toFieldTransform(context) {
-        const numericIncrement = new NumericIncrementTransformOperation(context.serializer, toNumber(context.serializer, this._operand));
-        return new FieldTransform(context.path, numericIncrement);
-      }
-      isEqual(other) {
-        return other instanceof _NumericIncrementFieldValueImpl && this._operand === other._operand;
-      }
-    };
     FIELD_PATH_RESERVED = new RegExp("[~\\*/\\[\\]]");
     DocumentSnapshot = class {
       // Note: This class is stripped down version of the DocumentSnapshot in
@@ -11581,7 +11565,7 @@ var init_session = __esm({
   }
 });
 
-// src/features/chat/parse.ts
+// src/lib/mencoes.ts
 function normalize(s) {
   return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 }
@@ -11595,40 +11579,9 @@ function resolveMentions(text, members) {
   }
   return [...found];
 }
-function resolveTaskRefs(text, options) {
-  const refs = [];
-  const seen = /* @__PURE__ */ new Set();
-  const upper = text.toUpperCase();
-  for (const o of options) {
-    if (!o.code || seen.has(o.taskId)) continue;
-    const re = new RegExp(`(^|[^A-Z0-9])#?${o.code}(?![0-9])`);
-    if (re.test(upper)) {
-      seen.add(o.taskId);
-      refs.push({ projectId: o.projectId, taskId: o.taskId, code: o.code, title: o.title });
-    }
-  }
-  return refs;
-}
-function excerpt(text, max = 120) {
-  const clean = text.replace(/\s+/g, " ").trim();
-  return clean.length > max ? `${clean.slice(0, max - 1)}\u2026` : clean;
-}
-function suggestTaskTitle(text, maxWords = 12) {
-  const clean = text.replace(/@[^\s@]+(\s[A-ZÁÂÃÀÉÊÍÓÔÕÚÇ][^\s@]*)?/g, " ").replace(/#?[A-Za-z]{1,6}\d{0,3}-\d{1,6}/g, " ").replace(/\s+/g, " ").trim();
-  const sentence = clean.split(/[.!?\n]/).map((s) => s.trim()).find(Boolean) ?? clean;
-  const withoutPreamble = sentence.replace(
-    /^(acho que|eu acho que|precisamos|precisa|precisava|temos que|tem que|seria bom|poderia|podemos|vamos|sugiro que|sugiro|acredito que)\s+/i,
-    ""
-  ).trim();
-  const base3 = withoutPreamble || sentence;
-  const words = base3.split(" ").filter(Boolean);
-  const cut = words.slice(0, maxWords).join(" ");
-  const title = words.length > maxWords ? `${cut}\u2026` : cut;
-  return title ? title.charAt(0).toUpperCase() + title.slice(1) : "";
-}
 var memberName, MENTION_ALL_RE;
-var init_parse = __esm({
-  "src/features/chat/parse.ts"() {
+var init_mencoes = __esm({
+  "src/lib/mencoes.ts"() {
     memberName = (m) => m.displayName || m.email;
     MENTION_ALL_RE = /@(?:all|todos)\b/i;
   }
@@ -11649,7 +11602,7 @@ var init_firestore = __esm({
 });
 
 // src/lib/firestore-paths.ts
-var preferencesDoc, membershipsCol, membershipDoc, workspaceDoc, workspaceMembersCol, workspaceMemberDoc, workspaceInvitesCol, workspaceInviteDoc, wsProjectsCol, wsProjectDoc, wsTasksCol, wsTaskDoc, wsTaskMessagesCol, wsTaskMessageDoc, notificationsCol, notificationDoc, wsNotesCol, wsNoteDoc, wsPhasesCol, wsPhaseDoc, wsChatCol, wsChatDoc, wsProjectChatCol, wsProjectChatDoc, portalDoc, portalSugestoesCol, portalSugestaoDoc, portalSugestaoImagensCol, portalSugestaoImagemDoc, statusDoc, statusProjetoDoc;
+var preferencesDoc, membershipsCol, membershipDoc, workspaceDoc, workspaceMembersCol, workspaceMemberDoc, workspaceInvitesCol, workspaceInviteDoc, wsProjectsCol, wsProjectDoc, wsTasksCol, wsTaskDoc, wsTaskMessagesCol, wsTaskMessageDoc, notificationsCol, notificationDoc, wsNotesCol, wsNoteDoc, wsPhasesCol, wsPhaseDoc, wsProjectChatCol, portalDoc, portalSugestoesCol, portalSugestaoDoc, portalSugestaoImagensCol, portalSugestaoImagemDoc, statusDoc, statusProjetoDoc;
 var init_firestore_paths = __esm({
   "src/lib/firestore-paths.ts"() {
     init_firestore();
@@ -11674,10 +11627,7 @@ var init_firestore_paths = __esm({
     wsNoteDoc = (wsId, projectId, noteId = "main") => doc(db, "workspaces", wsId, "projects", projectId, "notes", noteId);
     wsPhasesCol = (wsId, projectId) => collection(db, "workspaces", wsId, "projects", projectId, "phases");
     wsPhaseDoc = (wsId, projectId, phaseId) => doc(db, "workspaces", wsId, "projects", projectId, "phases", phaseId);
-    wsChatCol = (wsId) => collection(db, "workspaces", wsId, "chat");
-    wsChatDoc = (wsId, messageId) => doc(db, "workspaces", wsId, "chat", messageId);
     wsProjectChatCol = (wsId, projectId) => collection(db, "workspaces", wsId, "projects", projectId, "chat");
-    wsProjectChatDoc = (wsId, projectId, messageId) => doc(db, "workspaces", wsId, "projects", projectId, "chat", messageId);
     portalDoc = (portalId) => doc(db, "portais", portalId);
     portalSugestoesCol = (portalId) => collection(db, "portais", portalId, "sugestoes");
     portalSugestaoDoc = (portalId, sugestaoId) => doc(db, "portais", portalId, "sugestoes", sugestaoId);
@@ -11701,13 +11651,13 @@ function deriveInitials(name4) {
   }
   return words.slice(0, 3).map((w) => w[0].toUpperCase()).join("");
 }
-function nextFreeCode(base3, taken) {
-  if (!taken.has(base3)) return base3;
+function nextFreeCode(base2, taken) {
+  if (!taken.has(base2)) return base2;
   for (let n = 2; n < 1e3; n++) {
-    const candidate = `${base3}${n}`;
+    const candidate = `${base2}${n}`;
     if (!taken.has(candidate)) return candidate;
   }
-  return `${base3}${taken.size + 1}`;
+  return `${base2}${taken.size + 1}`;
 }
 function planProjectCodes(projects) {
   const ordered = [...projects].sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
@@ -11903,7 +11853,6 @@ function newTaskData(input, order, seq) {
     order,
     // Campo ausente FICA FORA do payload — este Firestore não ignora undefined.
     ...seq ? { seq } : {},
-    ...input.sourceMessage ? { sourceMessage: input.sourceMessage } : {},
     ...input.sourceSugestao ? { sourceSugestao: input.sourceSugestao } : {},
     createdAt: serverTimestamp(),
     updatedAt: serverTimestamp()
@@ -12178,225 +12127,9 @@ var init_queries = __esm({
   }
 });
 
-// src/types/models.ts
-function canAccessProject(p, uid) {
-  if (p.visibility === "team") {
-    if (p.memberUids && p.memberUids.length > 0) return p.memberUids.includes(uid) || p.createdBy === uid;
-    return true;
-  }
-  return !p.createdBy || p.createdBy === uid;
-}
-function isColumnDone(col) {
-  return col.isDone ?? col.id === "done";
-}
-function doneStatusIds(columns) {
-  const cols = columns && columns.length ? columns : DEFAULT_COLUMNS;
-  return new Set(cols.filter(isColumnDone).map((c) => c.id));
-}
-function taskAssignees(task) {
-  if (task.assignees?.length) return task.assignees;
-  if (task.assigneeUid) {
-    return [{ uid: task.assigneeUid, name: task.assigneeName ?? null, photo: task.assigneePhoto ?? null }];
-  }
-  return [];
-}
-function taskAssigneeUids(task) {
-  return taskAssignees(task).map((a) => a.uid);
-}
-function isTaskAssignedTo(task, uid) {
-  if (!uid) return false;
-  return taskAssignees(task).some((a) => a.uid === uid);
-}
-function channelKey(channel) {
-  return channel.kind === "global" ? "global" : channel.projectId ?? "global";
-}
-function channelFromKey(key) {
-  return !key || key === "global" ? GLOBAL_CHANNEL : { kind: "project", projectId: key };
-}
-var PROJECT_PHASES, PROJECT_PHASE_LABELS, ROADMAP_TYPE_LABELS, DEFAULT_COLUMNS, STICKY_COLORS, PHASE_STATUS_LABELS, PROJECT_COLORS, GLOBAL_CHANNEL, SUGESTAO_STATUSES, SUGESTAO_STATUS_LABELS;
-var init_models = __esm({
-  "src/types/models.ts"() {
-    PROJECT_PHASES = ["planejando", "em_andamento", "pausado", "concluido"];
-    PROJECT_PHASE_LABELS = {
-      planejando: "Planejando",
-      em_andamento: "Em Andamento",
-      pausado: "Pausado",
-      concluido: "Conclu\xEDdo"
-    };
-    ROADMAP_TYPE_LABELS = {
-      sequencial: "Fases sequenciais",
-      paralelo: "Frentes paralelas"
-    };
-    DEFAULT_COLUMNS = [
-      { id: "todo", label: "A Fazer", order: 0 },
-      { id: "doing", label: "Em Andamento", order: 1 },
-      { id: "done", label: "Conclu\xEDdo", order: 2, isDone: true }
-    ];
-    STICKY_COLORS = [
-      { value: "yellow", label: "Amarelo", dot: "#fde68a" },
-      { value: "sky", label: "Azul", dot: "#7dd3fc" },
-      { value: "green", label: "Verde", dot: "#86efac" },
-      { value: "pink", label: "Rosa", dot: "#f9a8d4" },
-      { value: "purple", label: "Roxo", dot: "#d8b4fe" },
-      { value: "sand", label: "Bege", dot: "#fcd34d" }
-    ];
-    PHASE_STATUS_LABELS = {
-      todo: "A fazer",
-      doing: "Em andamento",
-      done: "Conclu\xEDdo"
-    };
-    PROJECT_COLORS = [
-      "#c2613f",
-      "#b8893f",
-      "#7a5b3f",
-      "#a14e6b",
-      "#8a5b6e",
-      "#9a5fb0",
-      "#6b5b95",
-      "#4a6fa5"
-    ];
-    GLOBAL_CHANNEL = { kind: "global" };
-    SUGESTAO_STATUSES = [
-      "recebida",
-      "em_analise",
-      "planejada",
-      "concluida",
-      "recusada"
-    ];
-    SUGESTAO_STATUS_LABELS = {
-      recebida: "Recebida",
-      em_analise: "Em an\xE1lise",
-      planejada: "Planejada",
-      concluida: "Conclu\xEDda",
-      recusada: "Recusada"
-    };
-  }
-});
-
-// src/features/chat/queries.ts
-function chatCol(wsId, channel) {
-  return channel.kind === "project" && channel.projectId ? wsProjectChatCol(wsId, channel.projectId) : wsChatCol(wsId);
-}
-function chatDoc(wsId, channel, messageId) {
-  return channel.kind === "project" && channel.projectId ? wsProjectChatDoc(wsId, channel.projectId, messageId) : wsChatDoc(wsId, messageId);
-}
-function mapMessages(docs) {
-  return docs.map((d) => ({ id: d.id, ...d.data() }));
-}
-async function fetchChatMessage(wsId, channel, messageId) {
-  const snap = await getDoc(chatDoc(wsId, channel, messageId));
-  if (!snap.exists()) return null;
-  return { id: snap.id, ...snap.data() };
-}
-async function sendChatMessage(wsId, channel, input) {
-  const ref = doc(chatCol(wsId, channel));
-  const parentId = input.parentId ?? null;
-  const taskRefs = input.taskRefs ?? [];
-  const data2 = {
-    authorUid: input.authorUid,
-    authorName: input.authorName,
-    authorPhoto: input.authorPhoto,
-    text: input.text.trim(),
-    mentions: input.mentions,
-    taskRefs,
-    taskRefIds: taskRefs.map((t) => t.taskId),
-    parentId,
-    createdAt: serverTimestamp()
-  };
-  if (input.authorAvatar) data2.authorAvatar = input.authorAvatar;
-  if (input.replyTo) data2.replyTo = input.replyTo;
-  if (input.kind) data2.kind = input.kind;
-  if (input.sticker) data2.sticker = input.sticker;
-  if (!parentId) {
-    data2.replyCount = 0;
-    data2.threadParticipants = [input.authorUid];
-  }
-  const batch = writeBatch(db);
-  batch.set(ref, data2);
-  if (parentId) {
-    batch.update(chatDoc(wsId, channel, parentId), {
-      replyCount: increment(1),
-      lastReplyAt: serverTimestamp(),
-      threadParticipants: arrayUnion(input.authorUid)
-    });
-  }
-  await batch.commit();
-  return ref.id;
-}
-async function editChatMessage(wsId, channel, messageId, input) {
-  const taskRefs = input.taskRefs ?? [];
-  await updateDoc(chatDoc(wsId, channel, messageId), {
-    text: input.text.trim(),
-    mentions: input.mentions,
-    taskRefs,
-    taskRefIds: taskRefs.map((t) => t.taskId),
-    editedAt: serverTimestamp()
-  });
-}
-async function deleteChatMessage(wsId, channel, message2) {
-  if (message2.parentId) {
-    const batch2 = writeBatch(db);
-    batch2.delete(chatDoc(wsId, channel, message2.id));
-    batch2.update(chatDoc(wsId, channel, message2.parentId), { replyCount: increment(-1) });
-    await batch2.commit();
-    return;
-  }
-  const replies = await getDocs(query(chatCol(wsId, channel), where("parentId", "==", message2.id)));
-  const batch = writeBatch(db);
-  replies.docs.forEach((d) => batch.delete(d.ref));
-  batch.delete(chatDoc(wsId, channel, message2.id));
-  await batch.commit();
-}
-async function toggleChatReaction(wsId, channel, messageId, emocao, uid, reacting) {
-  await updateDoc(chatDoc(wsId, channel, messageId), {
-    [`reactions.${emocao}`]: reacting ? arrayUnion(uid) : arrayRemove(uid)
-  });
-}
-async function linkMessageToTask(wsId, channel, messageId, task) {
-  await updateDoc(chatDoc(wsId, channel, messageId), {
-    createdTaskId: task.id,
-    createdTaskProjectId: task.projectId,
-    createdTaskCode: task.code ?? null
-  });
-}
-async function fetchTaskDiscussions(wsId, projectId, taskId) {
-  const channels = [{ kind: "project", projectId }, { kind: "global" }];
-  const results = await Promise.all(
-    channels.map(async (channel) => {
-      try {
-        const snap = await getDocs(
-          query(
-            chatCol(wsId, channel),
-            where("taskRefIds", "array-contains", taskId),
-            orderBy("createdAt", "desc")
-          )
-        );
-        return mapMessages(snap.docs).map((message2) => ({ message: message2, channel }));
-      } catch {
-        return [];
-      }
-    })
-  );
-  return results.flat().sort((a, b) => millis(b.message) - millis(a.message));
-}
-async function fetchMessagesForSearch(wsId, channels, perChannel = 120) {
-  const results = await Promise.all(
-    channels.map(async (channel) => {
-      try {
-        const snap = await getDocs(
-          query(chatCol(wsId, channel), orderBy("createdAt", "desc"), limit(perChannel))
-        );
-        return mapMessages(snap.docs).map((message2) => ({ message: message2, channel }));
-      } catch {
-        return [];
-      }
-    })
-  );
-  return results.flat().sort((a, b) => millis(b.message) - millis(a.message));
-}
+// src/features/projects/purgeChat.ts
 async function purgeCol(col) {
   const snap = await getDocs(col);
-  if (snap.empty) return;
   const CHUNK = 450;
   for (let i = 0; i < snap.docs.length; i += CHUNK) {
     const batch = writeBatch(db);
@@ -12407,14 +12140,11 @@ async function purgeCol(col) {
 async function purgeProjectChat(wsId, projectId) {
   await purgeCol(wsProjectChatCol(wsId, projectId));
 }
-var millis;
-var init_queries2 = __esm({
-  "src/features/chat/queries.ts"() {
+var init_purgeChat = __esm({
+  "src/features/projects/purgeChat.ts"() {
     init_firestore();
     init_firebase();
     init_firestore_paths();
-    init_models();
-    millis = (m) => m.createdAt?.toMillis?.() ?? 0;
   }
 });
 
@@ -12591,7 +12321,7 @@ async function purgePortal(portalId) {
   await deleteDoc(portalDoc(portalId));
 }
 var miniaturaDe;
-var init_queries3 = __esm({
+var init_queries2 = __esm({
   "src/features/sugestoes/queries.ts"() {
     init_firestore();
     init_firebase();
@@ -15116,7 +14846,7 @@ var init_setISODay = __esm({
 });
 
 // node_modules/date-fns/parse.js
-var init_parse2 = __esm({
+var init_parse = __esm({
   "node_modules/date-fns/parse.js"() {
   }
 });
@@ -15922,7 +15652,7 @@ var init_date_fns = __esm({
     init_nextThursday();
     init_nextTuesday();
     init_nextWednesday();
-    init_parse2();
+    init_parse();
     init_parseISO();
     init_parseJSON();
     init_previousDay();
@@ -17329,6 +17059,94 @@ var init_relatorio = __esm({
   }
 });
 
+// src/types/models.ts
+function canAccessProject(p, uid) {
+  if (p.visibility === "team") {
+    if (p.memberUids && p.memberUids.length > 0) return p.memberUids.includes(uid) || p.createdBy === uid;
+    return true;
+  }
+  return !p.createdBy || p.createdBy === uid;
+}
+function isColumnDone(col) {
+  return col.isDone ?? col.id === "done";
+}
+function doneStatusIds(columns) {
+  const cols = columns && columns.length ? columns : DEFAULT_COLUMNS;
+  return new Set(cols.filter(isColumnDone).map((c) => c.id));
+}
+function taskAssignees(task) {
+  if (task.assignees?.length) return task.assignees;
+  if (task.assigneeUid) {
+    return [{ uid: task.assigneeUid, name: task.assigneeName ?? null, photo: task.assigneePhoto ?? null }];
+  }
+  return [];
+}
+function taskAssigneeUids(task) {
+  return taskAssignees(task).map((a) => a.uid);
+}
+function isTaskAssignedTo(task, uid) {
+  if (!uid) return false;
+  return taskAssignees(task).some((a) => a.uid === uid);
+}
+var PROJECT_PHASES, PROJECT_PHASE_LABELS, ROADMAP_TYPE_LABELS, DEFAULT_COLUMNS, STICKY_COLORS, PHASE_STATUS_LABELS, PROJECT_COLORS, SUGESTAO_STATUSES, SUGESTAO_STATUS_LABELS;
+var init_models = __esm({
+  "src/types/models.ts"() {
+    PROJECT_PHASES = ["planejando", "em_andamento", "pausado", "concluido"];
+    PROJECT_PHASE_LABELS = {
+      planejando: "Planejando",
+      em_andamento: "Em Andamento",
+      pausado: "Pausado",
+      concluido: "Conclu\xEDdo"
+    };
+    ROADMAP_TYPE_LABELS = {
+      sequencial: "Fases sequenciais",
+      paralelo: "Frentes paralelas"
+    };
+    DEFAULT_COLUMNS = [
+      { id: "todo", label: "A Fazer", order: 0 },
+      { id: "doing", label: "Em Andamento", order: 1 },
+      { id: "done", label: "Conclu\xEDdo", order: 2, isDone: true }
+    ];
+    STICKY_COLORS = [
+      { value: "yellow", label: "Amarelo", dot: "#fde68a" },
+      { value: "sky", label: "Azul", dot: "#7dd3fc" },
+      { value: "green", label: "Verde", dot: "#86efac" },
+      { value: "pink", label: "Rosa", dot: "#f9a8d4" },
+      { value: "purple", label: "Roxo", dot: "#d8b4fe" },
+      { value: "sand", label: "Bege", dot: "#fcd34d" }
+    ];
+    PHASE_STATUS_LABELS = {
+      todo: "A fazer",
+      doing: "Em andamento",
+      done: "Conclu\xEDdo"
+    };
+    PROJECT_COLORS = [
+      "#c2613f",
+      "#b8893f",
+      "#7a5b3f",
+      "#a14e6b",
+      "#8a5b6e",
+      "#9a5fb0",
+      "#6b5b95",
+      "#4a6fa5"
+    ];
+    SUGESTAO_STATUSES = [
+      "recebida",
+      "em_analise",
+      "planejada",
+      "concluida",
+      "recusada"
+    ];
+    SUGESTAO_STATUS_LABELS = {
+      recebida: "Recebida",
+      em_analise: "Em an\xE1lise",
+      planejada: "Planejada",
+      concluida: "Conclu\xEDda",
+      recusada: "Recusada"
+    };
+  }
+});
+
 // src/features/status/snapshot.ts
 function maxDate2(dates) {
   let best = null;
@@ -17495,7 +17313,7 @@ async function removerRetrato(wsId, projectId) {
 async function setProjectFimPrevisto(wsId, projectId, fim) {
   await updateDoc(wsProjectDoc(wsId, projectId), { dueDate: fim, updatedAt: serverTimestamp() });
 }
-var init_queries4 = __esm({
+var init_queries3 = __esm({
   "src/features/status/queries.ts"() {
     init_firestore();
     init_firebase();
@@ -17563,14 +17381,14 @@ async function renameWorkspace(wsId, uid, name4) {
   }
   await memberBatch.commit();
 }
-var init_queries5 = __esm({
+var init_queries4 = __esm({
   "src/features/workspace/queries.ts"() {
     init_firestore();
     init_firebase();
     init_queries();
+    init_purgeChat();
     init_queries2();
     init_queries3();
-    init_queries4();
     init_firestore_paths();
   }
 });
@@ -17650,8 +17468,8 @@ ${descreverWorkspaces(lista)}`);
 var init_workspace = __esm({
   "mcp/src/auth/workspace.ts"() {
     "use strict";
-    init_parse();
-    init_queries5();
+    init_mencoes();
+    init_queries4();
     init_config();
     init_persistence();
     init_session();
@@ -21463,23 +21281,23 @@ var init_types = __esm({
         }
         if (effect.type === "transform") {
           if (ctx.common.async === false) {
-            const base3 = this._def.schema._parseSync({
+            const base2 = this._def.schema._parseSync({
               data: ctx.data,
               path: ctx.path,
               parent: ctx
             });
-            if (!isValid2(base3))
+            if (!isValid2(base2))
               return INVALID;
-            const result = effect.transform(base3.value, checkCtx);
+            const result = effect.transform(base2.value, checkCtx);
             if (result instanceof Promise) {
               throw new Error(`Asynchronous transform encountered during synchronous parse operation. Use .parseAsync instead.`);
             }
             return { status: status.value, value: result };
           } else {
-            return this._def.schema._parseAsync({ data: ctx.data, path: ctx.path, parent: ctx }).then((base3) => {
-              if (!isValid2(base3))
+            return this._def.schema._parseAsync({ data: ctx.data, path: ctx.path, parent: ctx }).then((base2) => {
+              if (!isValid2(base2))
                 return INVALID;
-              return Promise.resolve(effect.transform(base3.value, checkCtx)).then((result) => ({
+              return Promise.resolve(effect.transform(base2.value, checkCtx)).then((result) => ({
                 status: status.value,
                 value: result
               }));
@@ -22633,7 +22451,7 @@ var init_errors2 = __esm({
 
 // node_modules/zod/v4/core/parse.js
 var _parse, parse, _parseAsync, parseAsync, _safeParse, safeParse, _safeParseAsync, safeParseAsync;
-var init_parse3 = __esm({
+var init_parse2 = __esm({
   "node_modules/zod/v4/core/parse.js"() {
     init_core();
     init_errors2();
@@ -23395,7 +23213,7 @@ var init_schemas = __esm({
     init_checks();
     init_core();
     init_doc();
-    init_parse3();
+    init_parse2();
     init_regexes();
     init_util2();
     init_versions();
@@ -25869,7 +25687,7 @@ var init_json_schema = __esm({
 var init_core2 = __esm({
   "node_modules/zod/v4/core/index.js"() {
     init_core();
-    init_parse3();
+    init_parse2();
     init_errors2();
     init_schemas();
     init_checks();
@@ -25887,7 +25705,7 @@ var init_core2 = __esm({
 });
 
 // node_modules/zod/v4/mini/parse.js
-var init_parse4 = __esm({
+var init_parse3 = __esm({
   "node_modules/zod/v4/mini/parse.js"() {
     init_core2();
   }
@@ -25910,7 +25728,7 @@ var init_schemas2 = __esm({
   "node_modules/zod/v4/mini/schemas.js"() {
     init_core2();
     init_core2();
-    init_parse4();
+    init_parse3();
     ZodMiniType = /* @__PURE__ */ $constructor("ZodMiniType", (inst, def) => {
       if (!inst._zod)
         throw new Error("Uninitialized schema in ZodMiniType.");
@@ -25969,7 +25787,7 @@ var init_coerce = __esm({
 var init_external2 = __esm({
   "node_modules/zod/v4/mini/external.js"() {
     init_core2();
-    init_parse4();
+    init_parse3();
     init_schemas2();
     init_checks2();
     init_core2();
@@ -26257,7 +26075,7 @@ var init_errors3 = __esm({
 
 // node_modules/zod/v4/classic/parse.js
 var parse2, parseAsync2, safeParse3, safeParseAsync3;
-var init_parse5 = __esm({
+var init_parse4 = __esm({
   "node_modules/zod/v4/classic/parse.js"() {
     init_core2();
     init_errors3();
@@ -26468,7 +26286,7 @@ var init_schemas3 = __esm({
     init_core2();
     init_checks3();
     init_iso2();
-    init_parse5();
+    init_parse4();
     ZodType2 = /* @__PURE__ */ $constructor("ZodType", (inst, def) => {
       $ZodType.init(inst, def);
       inst.def = def;
@@ -26908,7 +26726,7 @@ var init_external3 = __esm({
     init_schemas3();
     init_checks3();
     init_errors3();
-    init_parse5();
+    init_parse4();
     init_compat();
     init_core2();
     init_en2();
@@ -29447,19 +29265,19 @@ function parseNullableDef(def, refs) {
     };
   }
   if (refs.target === "openApi3") {
-    const base4 = parseDef(def.innerType._def, {
+    const base3 = parseDef(def.innerType._def, {
       ...refs,
       currentPath: [...refs.currentPath]
     });
-    if (base4 && "$ref" in base4)
-      return { allOf: [base4], nullable: true };
-    return base4 && { ...base4, nullable: true };
+    if (base3 && "$ref" in base3)
+      return { allOf: [base3], nullable: true };
+    return base3 && { ...base3, nullable: true };
   }
-  const base3 = parseDef(def.innerType._def, {
+  const base2 = parseDef(def.innerType._def, {
     ...refs,
     currentPath: [...refs.currentPath, "anyOf", "0"]
   });
-  return base3 && { anyOf: [base3, { type: "null" }] };
+  return base2 && { anyOf: [base2, { type: "null" }] };
 }
 var init_nullable = __esm({
   "node_modules/zod-to-json-schema/dist/esm/parsers/nullable.js"() {
@@ -30102,8 +29920,8 @@ var init_zod_json_schema_compat = __esm({
 function isPlainObject3(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
-function mergeCapabilities(base3, additional) {
-  const result = { ...base3 };
+function mergeCapabilities(base2, additional) {
+  const result = { ...base2 };
   for (const key in additional) {
     const k = key;
     const addValue = additional[k];
@@ -34676,10 +34494,10 @@ var require_fast_uri = __commonJS({
       schemelessOptions.skipEscape = true;
       return serialize(resolved, schemelessOptions);
     }
-    function resolveComponent(base3, relative, options, skipNormalization) {
+    function resolveComponent(base2, relative, options, skipNormalization) {
       const target = {};
       if (!skipNormalization) {
-        base3 = parse3(serialize(base3, options), options);
+        base2 = parse3(serialize(base2, options), options);
         relative = parse3(serialize(relative, options), options);
       }
       options = options || {};
@@ -34699,32 +34517,32 @@ var require_fast_uri = __commonJS({
           target.query = relative.query;
         } else {
           if (!relative.path) {
-            target.path = base3.path;
+            target.path = base2.path;
             if (relative.query !== void 0) {
               target.query = relative.query;
             } else {
-              target.query = base3.query;
+              target.query = base2.query;
             }
           } else {
             if (relative.path[0] === "/") {
               target.path = removeDotSegments(relative.path);
             } else {
-              if ((base3.userinfo !== void 0 || base3.host !== void 0 || base3.port !== void 0) && !base3.path) {
+              if ((base2.userinfo !== void 0 || base2.host !== void 0 || base2.port !== void 0) && !base2.path) {
                 target.path = "/" + relative.path;
-              } else if (!base3.path) {
+              } else if (!base2.path) {
                 target.path = relative.path;
               } else {
-                target.path = base3.path.slice(0, base3.path.lastIndexOf("/") + 1) + relative.path;
+                target.path = base2.path.slice(0, base2.path.lastIndexOf("/") + 1) + relative.path;
               }
               target.path = removeDotSegments(target.path);
             }
             target.query = relative.query;
           }
-          target.userinfo = base3.userinfo;
-          target.host = base3.host;
-          target.port = base3.port;
+          target.userinfo = base2.userinfo;
+          target.host = base2.host;
+          target.port = base2.port;
         }
-        target.scheme = base3.scheme;
+        target.scheme = base2.scheme;
       }
       target.fragment = relative.fragment;
       return target;
@@ -39816,11 +39634,11 @@ Ao criar e organizar tarefas:
 
 Estruturar um projeto: \`criar_projeto\` (devolve a sigla; aceita colunas, panorama e as fases iniciais) e \`criar_fases\` para as etapas do roadmap, na ordem em que acontecem. Depois vincule as tarefas \xE0 fase (\`fase\` em criar_tarefa/atualizar_tarefa): com tarefas vinculadas, o progresso da fase sai delas \u2014 n\xE3o se edita \xE0 m\xE3o. \`atualizar_fase\` muda datas, dono, entreg\xE1veis e a posi\xE7\xE3o; \`atualizar_projeto\` muda nome, situa\xE7\xE3o, panorama e arquiva. Confirme o nome com o usu\xE1rio antes de criar um projeto (a sigla nasce dele e n\xE3o muda) e antes de excluir fase com tarefas.
 
-O resto da Glia tamb\xE9m est\xE1 aqui: anota\xE7\xF5es do projeto (\`listar_anotacoes\`, \`criar_anotacao\`, \`atualizar_anotacao\`\u2026), o portal de sugest\xF5es \u2014 a "esteira de melhorias" (\`portal_sugestoes\` devolve o link p\xFAblico; \`listar_sugestoes\`, \`ver_sugestao\` com os prints, \`atualizar_sugestao\`, \`converter_sugestao\`, \`mesclar_sugestoes\`), o chat da equipe (\`ler_chat\`, \`enviar_mensagem\`, \`criar_tarefa_da_mensagem\`), colunas do quadro (\`configurar_colunas\`), depend\xEAncias (\`conectar\`), rea\xE7\xF5es (\`reagir\`), notifica\xE7\xF5es (\`listar_notificacoes\`), equipe (\`convidar_pessoa\`, \`gerenciar_membro\`) e a busca geral (\`buscar\`, \`buscar_tarefas\`). As respostas trazem o link da Glia de cada coisa \u2014 repasse ao usu\xE1rio. Mensagem no chat fala com a equipe: confirme o texto antes de enviar. Excluir (tarefa, anota\xE7\xE3o, sugest\xE3o, mensagem, projeto) n\xE3o tem lixeira: confirme antes.
+O resto da Glia tamb\xE9m est\xE1 aqui: anota\xE7\xF5es do projeto (\`listar_anotacoes\`, \`criar_anotacao\`, \`atualizar_anotacao\`\u2026), o portal de sugest\xF5es \u2014 a "esteira de melhorias" (\`portal_sugestoes\` devolve o link p\xFAblico; \`listar_sugestoes\`, \`ver_sugestao\` com os prints, \`atualizar_sugestao\`, \`converter_sugestao\`, \`mesclar_sugestoes\`), colunas do quadro (\`configurar_colunas\`), depend\xEAncias (\`conectar\`), rea\xE7\xF5es (\`reagir\`), notifica\xE7\xF5es (\`listar_notificacoes\`), equipe (\`convidar_pessoa\`, \`gerenciar_membro\`) e a busca geral (\`buscar\`, \`buscar_tarefas\`). As respostas trazem o link da Glia de cada coisa \u2014 repasse ao usu\xE1rio. Excluir (tarefa, anota\xE7\xE3o, sugest\xE3o, projeto) n\xE3o tem lixeira: confirme antes.
 
 Ao criar tarefa (\`criar_tarefa\` ou \`criar_tarefas\`), informe o c\xF3digo devolvido (ex. "criei a IC-31"). Ideias e melhorias que n\xE3o s\xE3o trabalho imediato v\xE3o em \`criar_sugestao\`, n\xE3o em tarefa. Cite tarefas sempre pelo c\xF3digo (IC-25). Se um nome de projeto, tarefa ou pessoa for amb\xEDguo, a tool devolve os candidatos \u2014 escolha com o usu\xE1rio, n\xE3o chute.
 
-Gaste pouco: a equipe inteira divide a mesma cota di\xE1ria de leituras e escritas, e quando ela acaba a Glia sai do ar para todo mundo. Agrupe escritas (\`criar_tarefas\`, \`tarefas_em_lote\`), n\xE3o releia para conferir o que acabou de gravar (a resposta da tool j\xE1 diz o que mudou) e nunca consulte a Glia em loop nem fique "de olho" esperando algo mudar (tarefa nova, notifica\xE7\xE3o, resposta no chat). O servidor recusa rajadas e a mesma consulta repetida \u2014 se receber "Limite de uso da Glia", pare e avise o usu\xE1rio.`;
+Gaste pouco: a equipe inteira divide a mesma cota di\xE1ria de leituras e escritas, e quando ela acaba a Glia sai do ar para todo mundo. Agrupe escritas (\`criar_tarefas\`, \`tarefas_em_lote\`), n\xE3o releia para conferir o que acabou de gravar (a resposta da tool j\xE1 diz o que mudou) e nunca consulte a Glia em loop nem fique "de olho" esperando algo mudar (tarefa nova, notifica\xE7\xE3o, coment\xE1rio). O servidor recusa rajadas e a mesma consulta repetida \u2014 se receber "Limite de uso da Glia", pare e avise o usu\xE1rio.`;
   }
 });
 
@@ -39974,15 +39792,15 @@ async function deleteProject(wsId, projectId) {
   await purgeProjectChat(wsId, projectId);
   await deleteDoc(wsProjectDoc(wsId, projectId));
 }
-var init_queries6 = __esm({
+var init_queries5 = __esm({
   "src/features/projects/queries.ts"() {
     init_firestore();
     init_firebase();
     init_firestore_paths();
     init_queries();
+    init_purgeChat();
     init_queries2();
     init_queries3();
-    init_queries4();
     init_codes();
   }
 });
@@ -40050,9 +39868,9 @@ var GliaToolError, TTL_MS, cache2;
 var init_context = __esm({
   "mcp/src/context.ts"() {
     "use strict";
-    init_queries6();
-    init_codes();
     init_queries5();
+    init_codes();
+    init_queries4();
     init_models();
     init_session();
     init_workspace();
@@ -40143,7 +39961,7 @@ async function fetchAllTasks(wsId) {
   );
   return taskArrays.flat();
 }
-var init_queries7 = __esm({
+var init_queries6 = __esm({
   "src/features/calendar/queries.ts"() {
     init_firestore();
     init_firestore_paths();
@@ -40204,7 +40022,7 @@ function wouldCreateCycle(ownerType, ownerId, target, allTasks, allProjects) {
 function connectionKey(c) {
   return `${c.linkType}:${c.target.type}:${c.target.id}`;
 }
-var init_queries8 = __esm({
+var init_queries7 = __esm({
   "src/features/connections/queries.ts"() {
     init_models();
   }
@@ -40213,7 +40031,7 @@ var init_queries8 = __esm({
 // src/features/notifications/queries.ts
 async function createNotification(input) {
   if (input.recipientUid === input.actorUid) return;
-  const { sticker, checklistItemId, channelKind, messageId, threadRootId, excerpt: excerpt2, ...resto } = input;
+  const { sticker, checklistItemId, ...resto } = input;
   await addDoc(notificationsCol(input.recipientUid), {
     ...resto,
     projectId: input.projectId ?? "",
@@ -40222,10 +40040,6 @@ async function createNotification(input) {
     taskTitle: input.taskTitle ?? "",
     ...sticker ? { sticker } : {},
     ...checklistItemId ? { checklistItemId } : {},
-    ...channelKind ? { channelKind } : {},
-    ...messageId ? { messageId } : {},
-    ...threadRootId ? { threadRootId } : {},
-    ...excerpt2 ? { excerpt: excerpt2 } : {},
     read: false,
     createdAt: serverTimestamp()
   });
@@ -40244,12 +40058,14 @@ async function markAllAsRead(uid) {
   });
   await batch.commit();
 }
-var init_queries9 = __esm({
+function ehAvisoDoChatAntigo(notif) {
+  return !!notif.channelKind || !!notif.type?.startsWith("chat_");
+}
+var init_queries8 = __esm({
   "src/features/notifications/queries.ts"() {
     init_firestore();
     init_firebase();
     init_firestore_paths();
-    init_models();
   }
 });
 
@@ -40266,7 +40082,7 @@ function closeChecklistOnDone(checklist) {
 }
 var init_statusChange = __esm({
   "src/features/project-detail/statusChange.ts"() {
-    init_queries8();
+    init_queries7();
   }
 });
 
@@ -40595,19 +40411,6 @@ async function todasAsTarefas(ctx, incluirArquivados = false) {
   );
   return listas.flat();
 }
-async function opcoesDeCitacao(ctx, canal) {
-  const todas = await todasAsTarefas(ctx);
-  return todas.filter(({ projeto }) => canal.kind === "global" || projeto.id === canal.projectId).map(({ projeto, tarefa }) => ({
-    taskId: tarefa.id,
-    projectId: projeto.id,
-    title: tarefa.title,
-    code: formatTaskCode(projeto.code, tarefa.seq),
-    statusLabel: rotuloColuna(projeto, tarefa.status),
-    done: doneStatusIds(projeto.columns).has(tarefa.status),
-    projectName: projeto.name,
-    projectColor: projeto.color
-  }));
-}
 async function resolveAnotacao(ctx, ref, projetoRef) {
   const alvo = ref.trim();
   if (!alvo) throw new GliaToolError("Informe a anota\xE7\xE3o (t\xEDtulo ou id).");
@@ -40666,27 +40469,6 @@ ${candidatas.map((s) => `- ${s.titulo} (id ${s.id})`).join("\n")}`);
   }
   throw new GliaToolError(`Sugest\xE3o "${alvo}" n\xE3o encontrada. Use listar_sugestoes.`);
 }
-async function resolveCanal(ctx, ref) {
-  const alvo = ref?.trim() ?? "";
-  if (!alvo || ["geral", "global", "chat geral", "workspace"].includes(normalize(alvo))) {
-    return { canal: GLOBAL_CHANNEL, nome: "Chat geral", projeto: null };
-  }
-  const projeto = await resolveProjeto(ctx, alvo);
-  return { canal: { kind: "project", projectId: projeto.id }, nome: `#${projeto.name}`, projeto };
-}
-async function lerMensagem(ctx, c, messageId) {
-  const m = await fetchChatMessage(ctx.wsId, c.canal, messageId.trim());
-  if (!m) throw new GliaToolError(`Mensagem ${messageId} n\xE3o encontrada em ${c.nome}. Use ler_chat para ver os ids.`);
-  return m;
-}
-function contextoDoChat(ctx, c) {
-  return {
-    wsId: ctx.wsId,
-    channel: c.canal,
-    projectName: c.projeto?.name ?? "",
-    actor: { uid: ctx.eu.uid, name: nomeDe(ctx.eu), photo: fotoDe(ctx.eu) }
-  };
-}
 function lerFigurinha(ref) {
   const n = normalize(ref.trim()).replace(/\s+/g, "");
   const achada = Object.keys(FIGURINHAS).find((e) => e === n || normalize(FIGURINHAS[e]).replace(/\s+/g, "") === n);
@@ -40703,16 +40485,15 @@ var init_glia = __esm({
   "mcp/src/glia.ts"() {
     "use strict";
     init_firestore();
+    init_queries6();
+    init_mencoes();
     init_queries7();
-    init_parse();
-    init_queries2();
     init_queries8();
-    init_queries9();
     init_queries();
     init_labels();
     init_statusChange();
-    init_queries6();
-    init_queries3();
+    init_queries5();
+    init_queries2();
     init_codes();
     init_firestore_paths();
     init_task_code();
@@ -40735,7 +40516,6 @@ var init_glia = __esm({
       status: (token) => `${HOSTING_ORIGIN}/status/${token}`,
       statusProjeto: (token, projectId) => `${HOSTING_ORIGIN}/status/${token}/${projectId}`,
       convite: (wsId, token) => `${HOSTING_ORIGIN}/entrar/${wsId}/${token}`,
-      chat: (canal, messageId) => `${HOSTING_ORIGIN}/chat?canal=${channelKey(canal)}${messageId ? `&msg=${messageId}` : ""}`,
       calendario: () => `${HOSTING_ORIGIN}/calendario`
     };
     tituloDaNota = (n) => n.title.trim() || n.content.trim().split("\n")[0]?.replace(/^#+\s*/, "").slice(0, 60) || "(sem t\xEDtulo)";
@@ -40848,10 +40628,6 @@ function detalheTarefa(projeto, t, mensagens, dependenciasAbertas2, fase, extras
     }
     linhas.push(`- ${dataHora(m.createdAt)} **${m.authorName}**: ${m.text}  \`${m.id}\``);
   }
-  if (extras.citacoes?.length) {
-    linhas.push("", `## Citada no chat (${extras.citacoes.length})`);
-    for (const c of extras.citacoes.slice(0, 10)) linhas.push(`- ${c.quando} ${c.canal} \xB7 **${c.autor}**: ${trecho(c.texto, 200)}`);
-  }
   if (t.sourceSugestao) {
     const prints = t.sourceSugestao.miniaturas?.length ?? 0;
     linhas.push(
@@ -40859,7 +40635,6 @@ function detalheTarefa(projeto, t, mensagens, dependenciasAbertas2, fase, extras
       `Origem: sugest\xE3o "${t.sourceSugestao.titulo}" de ${t.sourceSugestao.authorName} no portal (id ${t.sourceSugestao.sugestaoId})${prints ? ` \u2014 ${prints} print(s): ver_sugestao mostra as imagens` : ""}.`
     );
   }
-  if (t.sourceMessage) linhas.push("", "Origem: uma mensagem do chat da workspace.");
   return linhas.join("\n");
 }
 function listaProjetos(projetos, abertas) {
@@ -40978,7 +40753,7 @@ async function fetchPreferences(uid) {
   const snap = await getDoc(preferencesDoc(uid));
   return snap.exists() ? snap.data() : {};
 }
-var init_queries10 = __esm({
+var init_queries9 = __esm({
   "src/features/settings/queries.ts"() {
     init_firestore();
     init_firestore_paths();
@@ -41421,7 +41196,7 @@ var init_fases = __esm({
     init_snapshot();
     init_utils();
     init_models();
-    init_parse();
+    init_mencoes();
     init_context();
     init_format2();
     init_glia();
@@ -41474,9 +41249,9 @@ function montarColunas(nomes2) {
     if (vistos.has(normalize(n))) throw new GliaToolError(`Coluna "${n}" repetida.`);
     vistos.add(normalize(n));
   }
-  const base3 = Date.now().toString(36);
+  const base2 = Date.now().toString(36);
   return limpos.map((label, i) => ({
-    id: `col_${base3}${i}`,
+    id: `col_${base2}${i}`,
     label,
     order: i,
     ...i === limpos.length - 1 ? { isDone: true } : {}
@@ -41675,12 +41450,12 @@ O panorama agora \xE9 ${roadmap2}: ${roadmap2 === "paralelo" ? "as datas pr\xF3p
           mudou.push(`removi "${c.label}"`);
         }
       }
-      const base3 = Date.now().toString(36);
+      const base2 = Date.now().toString(36);
       for (const [i, nomeBruto] of (adicionar ?? []).entries()) {
         const nome = nomeBruto.trim();
         if (!nome) continue;
         if (cols.some((x) => normalize(x.label) === normalize(nome))) throw new GliaToolError(`J\xE1 existe a coluna "${nome}".`);
-        const nova = { id: `col_${base3}${i}`, label: nome, order: 0 };
+        const nova = { id: `col_${base2}${i}`, label: nome, order: 0 };
         const primeiraConclusao = cols.findIndex((c) => c.isDone);
         cols = primeiraConclusao < 0 ? [...cols, nova] : [...cols.slice(0, primeiraConclusao), nova, ...cols.slice(primeiraConclusao)];
         mudou.push(`adicionei "${nome}"`);
@@ -41713,7 +41488,7 @@ Agora: ${cols.map((c) => `${c.label}${c.isDone ? " \u2713" : ""}`).join(" \u2192
     "excluir_projeto",
     {
       title: "Excluir projeto (definitivo)",
-      description: "Apaga o projeto com TUDO dentro \u2014 tarefas, coment\xE1rios, fases, anota\xE7\xF5es, chat do projeto e o portal de sugest\xF5es. N\xE3o tem volta. S\xF3 com pedido expl\xEDcito do usu\xE1rio; para tirar de vista, prefira atualizar_projeto com arquivado=true. Exige repetir o nome exato do projeto em `confirmar_nome`.",
+      description: "Apaga o projeto com TUDO dentro \u2014 tarefas, coment\xE1rios, fases, anota\xE7\xF5es e o portal de sugest\xF5es. N\xE3o tem volta. S\xF3 com pedido expl\xEDcito do usu\xE1rio; para tirar de vista, prefira atualizar_projeto com arquivado=true. Exige repetir o nome exato do projeto em `confirmar_nome`.",
       inputSchema: {
         projeto: projetoParam,
         confirmar_nome: external_exports.string().describe("O nome do projeto, exatamente como aparece na Glia."),
@@ -41738,11 +41513,11 @@ var init_projetos = __esm({
   "mcp/src/tools/projetos.ts"() {
     "use strict";
     init_zod();
-    init_parse();
+    init_mencoes();
     init_queries();
     init_labels();
-    init_queries6();
-    init_queries10();
+    init_queries5();
+    init_queries9();
     init_models();
     init_context();
     init_format2();
@@ -41956,7 +41731,7 @@ var init_anotacoes = __esm({
   "mcp/src/tools/anotacoes.ts"() {
     "use strict";
     init_zod();
-    init_parse();
+    init_mencoes();
     init_queries();
     init_prazo();
     init_models();
@@ -41988,7 +41763,7 @@ function registerBuscaTools(server) {
     "buscar",
     {
       title: "Buscar em toda a Glia",
-      description: 'Procura um texto em projetos, tarefas, anota\xE7\xF5es, chat (mensagens recentes) e sugest\xF5es de uma vez \u2014 "onde falamos de X?". Devolve at\xE9 10 achados por tipo, com links. Para filtrar tarefas por prazo/respons\xE1vel, use buscar_tarefas.',
+      description: 'Procura um texto em projetos, tarefas, anota\xE7\xF5es e sugest\xF5es de uma vez \u2014 "onde falamos de X?". Devolve at\xE9 10 achados por tipo, com links. Para filtrar tarefas por prazo/respons\xE1vel, use buscar_tarefas.',
       inputSchema: {
         texto: external_exports.string().min(2),
         onde: external_exports.array(external_exports.enum(ONDE)).optional().describe("Limitar a estes tipos (padr\xE3o: todos)."),
@@ -42007,10 +41782,9 @@ function registerBuscaTools(server) {
         if (linhas.length) secoes.push(`## ${titulo} (${linhas.length > MAX ? `${MAX} de ${linhas.length}` : linhas.length})
 ${linhas.slice(0, MAX).join("\n")}`);
       };
-      const [tarefas, notas, mensagens, sugestoes] = await Promise.all([
+      const [tarefas, notas, sugestoes] = await Promise.all([
         quer("tarefas") ? todasAsTarefas(ctx) : Promise.resolve([]),
         quer("anotacoes") ? Promise.all(projetos.map(async (p) => (await fetchNotes(ctx.wsId, p.id)).map((nota) => ({ projeto: p, nota })))).then((l) => l.flat()) : Promise.resolve([]),
-        quer("chat") ? fetchMessagesForSearch(ctx.wsId, [GLOBAL_CHANNEL, ...projetos.map((p) => ({ kind: "project", projectId: p.id }))], 200) : Promise.resolve([]),
         quer("sugestoes") ? Promise.all(
           projetos.filter((p) => p.portalId).map(async (p) => (await fetchSugestoes(p.portalId).catch(() => [])).map((s) => ({ projeto: p, s })))
         ).then((l) => l.flat()) : Promise.resolve([])
@@ -42030,13 +41804,6 @@ ${linhas.slice(0, MAX).join("\n")}`);
         notas.filter(({ nota }) => bate(nota.title, nota.content)).map(({ projeto, nota }) => `- **${tituloDaNota(nota)}** (${projeto.name}) \u2014 ${emVolta(nota.content || nota.title, termo)} \xB7 id ${nota.id}`)
       );
       secao(
-        "Chat",
-        mensagens.filter(({ message: message2 }) => bate(message2.text)).map(({ message: message2, channel }) => {
-          const canal = channel.kind === "global" ? "Chat geral" : `#${projetos.find((p) => p.id === channel.projectId)?.name ?? "?"}`;
-          return `- ${dataHora(message2.createdAt)} ${canal} \xB7 **${message2.authorName}**: ${emVolta(message2.text, termo)} \u2014 ${link.chat(channel, message2.id)}`;
-        })
-      );
-      secao(
         "Sugest\xF5es",
         sugestoes.filter(({ s }) => bate(s.titulo, s.descricao)).map(({ projeto, s }) => `- **${s.titulo}** (${projeto.name}) \u2014 status ${s.status} \xB7 ${s.votos?.length ?? 0} voto(s) \xB7 id ${s.id}`)
       );
@@ -42052,308 +41819,15 @@ var init_busca = __esm({
   "mcp/src/tools/busca.ts"() {
     "use strict";
     init_zod();
-    init_parse();
-    init_queries2();
+    init_mencoes();
     init_queries();
-    init_queries3();
-    init_models();
+    init_queries2();
     init_context();
     init_format2();
     init_glia();
     init_comum();
     workspaceParam4 = external_exports.string().optional().describe("Nome ou id da workspace (opcional quando h\xE1 uma s\xF3).");
-    ONDE = ["projetos", "tarefas", "anotacoes", "chat", "sugestoes"];
-  }
-});
-
-// src/features/chat/notify.ts
-async function notifyChatMessage(ctx, message2, mentions, threadParticipants = []) {
-  const jaAvisados = /* @__PURE__ */ new Set([ctx.actor.uid]);
-  const payload = base2(ctx, message2);
-  for (const uid of mentions) {
-    if (jaAvisados.has(uid)) continue;
-    jaAvisados.add(uid);
-    createNotification({ ...payload, recipientUid: uid, type: "chat_mentioned" }).catch(() => {
-    });
-  }
-  for (const uid of threadParticipants) {
-    if (jaAvisados.has(uid)) continue;
-    jaAvisados.add(uid);
-    createNotification({ ...payload, recipientUid: uid, type: "chat_replied" }).catch(() => {
-    });
-  }
-}
-async function notifyMessageBecameTask(ctx, message2, task) {
-  await createNotification({
-    ...base2(ctx, message2),
-    recipientUid: message2.authorUid,
-    type: "chat_task_created",
-    /**
-     * A tarefa entra só como rótulo (`taskId`/`taskTitle`). `projectId` continua
-     * sendo o do CANAL, porque é ele que diz para onde o clique vai — sobrescrever
-     * com o projeto da tarefa mandaria uma notificação do chat geral para o canal
-     * de um projeto, e a mensagem não está lá.
-     */
-    taskId: task.id,
-    taskTitle: task.title
-  }).catch(() => {
-  });
-}
-async function notifyChatReaction(ctx, message2, emocao) {
-  if (message2.authorUid === ctx.actor.uid) return;
-  await createNotification({
-    ...base2(ctx, message2),
-    recipientUid: message2.authorUid,
-    type: "reaction",
-    sticker: emocao
-  }).catch(() => {
-  });
-}
-var base2;
-var init_notify = __esm({
-  "src/features/chat/notify.ts"() {
-    init_queries9();
-    init_parse();
-    base2 = (ctx, message2) => ({
-      actorUid: ctx.actor.uid,
-      actorName: ctx.actor.name,
-      actorPhoto: ctx.actor.photo,
-      wsId: ctx.wsId,
-      projectId: ctx.channel.kind === "project" ? ctx.channel.projectId ?? "" : "",
-      projectName: ctx.channel.kind === "project" ? ctx.projectName : "",
-      channelKind: ctx.channel.kind,
-      messageId: message2.id,
-      ...message2.parentId ? { threadRootId: message2.parentId } : {},
-      excerpt: excerpt(message2.text, 140)
-    });
-  }
-});
-
-// mcp/src/tools/chat.ts
-function linhaMensagem(m, recuo = "") {
-  const fala = m.kind === "sticker" ? `[figurinha ${m.sticker}]` : m.text;
-  const extras = [
-    m.replyTo ? `respondendo ${m.replyTo.authorName}: "${m.replyTo.excerpt || "figurinha"}"` : null,
-    m.replyCount ? `${m.replyCount} resposta(s) na thread` : null,
-    m.createdTaskCode || m.createdTaskId ? `virou ${m.createdTaskCode ?? "tarefa"}` : null,
-    m.editedAt ? "editada" : null,
-    Object.entries(m.reactions ?? {}).filter(([, u]) => u?.length).map(([e, u]) => `${e}\xD7${u.length}`).join(" ") || null
-  ].filter(Boolean);
-  return `${recuo}- ${dataHora(m.createdAt)} **${m.authorName}**: ${fala}${extras.length ? `  _(${extras.join(" \xB7 ")})_` : ""}  \`${m.id}\``;
-}
-async function respostasDaThread(ctx, c, raizId) {
-  const snap = await getDocs(query(colecao(ctx.wsId, c.canal), where("parentId", "==", raizId)));
-  return snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (a.createdAt?.toMillis?.() ?? 0) - (b.createdAt?.toMillis?.() ?? 0));
-}
-function snapshotDeCitacao(m) {
-  return {
-    messageId: m.id,
-    authorUid: m.authorUid,
-    authorName: m.authorName,
-    excerpt: m.kind === "sticker" ? "" : excerpt(m.text, 120),
-    ...m.kind === "sticker" && m.sticker ? { sticker: m.sticker } : {}
-  };
-}
-function registerChatTools(server) {
-  server.registerTool(
-    "ler_chat",
-    {
-      title: "Ler o chat",
-      description: "As mensagens recentes do chat geral da workspace ou do canal de um projeto (mais antigas primeiro), com ids, respostas e tarefas geradas. Com `thread`, as respostas de uma mensagem. `busca` filtra por texto. Lista os canais dispon\xEDveis no fim.",
-      inputSchema: {
-        canal: canalParam,
-        limite: external_exports.number().int().min(1).max(200).optional().describe("Quantas mensagens (padr\xE3o 30)."),
-        thread: external_exports.string().optional().describe("Id de uma mensagem: mostra ela e as respostas."),
-        busca: external_exports.string().optional(),
-        workspace: workspaceParam5
-      }
-    },
-    ({ canal, limite, thread, busca, workspace }) => executar(async () => {
-      const ctx = await contexto(workspace);
-      const c = await resolveCanal(ctx, canal);
-      if (thread) {
-        const raiz = await lerMensagem(ctx, c, thread);
-        const respostas = await respostasDaThread(ctx, c, raiz.id);
-        return [`Thread em ${c.nome} \u2014 ${respostas.length} resposta(s):`, linhaMensagem(raiz), ...respostas.map((m) => linhaMensagem(m, "  "))].join("\n");
-      }
-      const n = limite ?? 30;
-      let msgs = (await fetchMessagesForSearch(ctx.wsId, [c.canal], busca ? 200 : n)).map((x) => x.message);
-      if (busca?.trim()) {
-        const alvo = normalize(busca.trim());
-        msgs = msgs.filter((m) => normalize(m.text).includes(alvo)).slice(0, n);
-      }
-      msgs.reverse();
-      const projetos = await ctx.projetos();
-      const canais = ["geral", ...projetos.map((p) => p.code ?? p.name)].join(", ");
-      const corpo = msgs.length ? msgs.map((m) => linhaMensagem(m, m.parentId ? "  \u21B3 " : "")).join("\n") : "(nenhuma mensagem)";
-      return `${c.nome}${busca ? ` (com "${busca.trim()}")` : ""} \u2014 ${msgs.length} mensagem(ns):
-${corpo}
-
-${link.chat(c.canal)}
-Canais: ${canais}`;
-    })
-  );
-  server.registerTool(
-    "enviar_mensagem",
-    {
-      title: "Enviar mensagem no chat",
-      description: "Escreve no chat geral ou no canal de um projeto, com o nome do usu\xE1rio logado. @Nome cita uma pessoa (@todos chama a workspace) e IC-25 no texto vira cita\xE7\xE3o da tarefa \u2014 os citados s\xE3o avisados. `responder_a` responde citando uma mensagem; `thread` responde dentro da thread dela.",
-      inputSchema: {
-        canal: canalParam,
-        texto: external_exports.string().min(1),
-        responder_a: external_exports.string().optional().describe("Id da mensagem a citar (resposta no fluxo do canal, estilo WhatsApp)."),
-        thread: external_exports.string().optional().describe("Id da mensagem raiz: a resposta entra na thread dela."),
-        workspace: workspaceParam5
-      }
-    },
-    ({ canal, texto, responder_a, thread, workspace }) => executar(async () => {
-      const ctx = await contexto(workspace);
-      const c = await resolveCanal(ctx, canal);
-      if (responder_a && thread) throw new GliaToolError("Use `responder_a` OU `thread`, n\xE3o os dois.");
-      const corpo = texto.trim();
-      const [membros, opcoes] = await Promise.all([ctx.membros(), opcoesDeCitacao(ctx, c.canal)]);
-      const mentions = resolveMentions(corpo, membros);
-      const taskRefs = resolveTaskRefs(corpo, opcoes);
-      const raiz = thread ? await lerMensagem(ctx, c, thread) : null;
-      if (raiz?.parentId) throw new GliaToolError("Essa mensagem j\xE1 \xE9 uma resposta \u2014 use o id da raiz da thread.");
-      const citada = responder_a ? await lerMensagem(ctx, c, responder_a) : null;
-      const id = await sendChatMessage(ctx.wsId, c.canal, {
-        authorUid: ctx.eu.uid,
-        authorName: nomeDe(ctx.eu),
-        authorPhoto: fotoDe(ctx.eu),
-        text: corpo,
-        mentions,
-        taskRefs,
-        parentId: raiz?.id ?? null,
-        ...citada ? { replyTo: snapshotDeCitacao(citada) } : {}
-      });
-      const participantes = raiz ? [raiz.authorUid, ...raiz.threadParticipants ?? []] : citada ? [citada.authorUid] : [];
-      await notifyChatMessage(contextoDoChat(ctx, c), { id, text: corpo, parentId: raiz?.id ?? null }, mentions, participantes);
-      const avisados = [.../* @__PURE__ */ new Set([...mentions, ...participantes])].filter((uid) => uid !== ctx.eu.uid);
-      const refs = taskRefs.length ? ` Citei: ${taskRefs.map((r) => r.code).join(", ")}.` : "";
-      const aviso = avisados.length ? ` Avisei: ${await nomes(ctx, avisados)}.` : "";
-      return `Enviei em ${c.nome}${raiz ? " (na thread)" : citada ? ` (respondendo ${citada.authorName})` : ""} como ${nomeDe(ctx.eu)} (id ${id}).${refs}${aviso}`;
-    })
-  );
-  server.registerTool(
-    "editar_mensagem",
-    {
-      title: "Editar mensagem do chat",
-      description: 'Reescreve uma mensagem SUA do chat (fica marcada como "editada"). Men\xE7\xF5es e cita\xE7\xF5es de tarefa s\xE3o recalculadas do texto novo.',
-      inputSchema: { canal: canalParam, mensagem: mensagemParam, texto: external_exports.string().min(1), workspace: workspaceParam5 }
-    },
-    ({ canal, mensagem, texto, workspace }) => executar(async () => {
-      const ctx = await contexto(workspace);
-      const c = await resolveCanal(ctx, canal);
-      const m = await lerMensagem(ctx, c, mensagem);
-      if (m.authorUid !== ctx.eu.uid) throw new GliaToolError(`Essa mensagem \xE9 de ${m.authorName} \u2014 s\xF3 quem escreveu edita.`);
-      if (m.kind === "sticker") throw new GliaToolError("Figurinha n\xE3o se edita.");
-      const [membros, opcoes] = await Promise.all([ctx.membros(), opcoesDeCitacao(ctx, c.canal)]);
-      await editChatMessage(ctx.wsId, c.canal, m.id, {
-        text: texto,
-        mentions: resolveMentions(texto, membros),
-        taskRefs: resolveTaskRefs(texto, opcoes)
-      });
-      return `Editei sua mensagem em ${c.nome}.`;
-    })
-  );
-  server.registerTool(
-    "apagar_mensagem",
-    {
-      title: "Apagar mensagem do chat",
-      description: "Apaga uma mensagem SUA do chat. Numa mensagem raiz, as respostas da thread v\xE3o junto. Confirme com o usu\xE1rio.",
-      inputSchema: { canal: canalParam, mensagem: mensagemParam, workspace: workspaceParam5 }
-    },
-    ({ canal, mensagem, workspace }) => executar(async () => {
-      const ctx = await contexto(workspace);
-      const c = await resolveCanal(ctx, canal);
-      const m = await lerMensagem(ctx, c, mensagem);
-      if (m.authorUid !== ctx.eu.uid) throw new GliaToolError(`Essa mensagem \xE9 de ${m.authorName} \u2014 s\xF3 quem escreveu apaga.`);
-      await deleteChatMessage(ctx.wsId, c.canal, m);
-      const thread = !m.parentId && (m.replyCount ?? 0) > 0 ? ` e as ${m.replyCount} resposta(s) da thread` : "";
-      return `Apaguei sua mensagem${thread} em ${c.nome}.`;
-    })
-  );
-  server.registerTool(
-    "criar_tarefa_da_mensagem",
-    {
-      title: "Transformar mensagem do chat em tarefa",
-      description: 'Cria uma tarefa a partir de uma mensagem do chat (como o bot\xE3o "virar tarefa"): a mensagem passa a mostrar o c\xF3digo da tarefa e o autor dela \xE9 avisado. No canal de um projeto, a tarefa nasce nele; no chat geral, informe `projeto`.',
-      inputSchema: {
-        canal: canalParam,
-        mensagem: mensagemParam,
-        projeto: external_exports.string().optional().describe("Projeto da tarefa (padr\xE3o: o do canal)."),
-        titulo: external_exports.string().optional().describe("Padr\xE3o: as primeiras palavras da mensagem."),
-        descricao: external_exports.string().optional().describe("Padr\xE3o: o texto da mensagem."),
-        coluna: external_exports.string().optional(),
-        prioridade: external_exports.string().optional().describe("baixa | m\xE9dia | alta"),
-        prazo: external_exports.string().optional().describe("AAAA-MM-DD"),
-        responsaveis: external_exports.array(external_exports.string()).optional(),
-        fase: external_exports.string().optional(),
-        workspace: workspaceParam5
-      }
-    },
-    (args) => executar(async () => {
-      const ctx = await contexto(args.workspace);
-      const c = await resolveCanal(ctx, args.canal);
-      const m = await lerMensagem(ctx, c, args.mensagem);
-      if (m.createdTaskId) throw new GliaToolError(`Essa mensagem j\xE1 virou a tarefa ${m.createdTaskCode ?? m.createdTaskId}.`);
-      const p = args.projeto ? await resolveProjeto(ctx, args.projeto) : c.projeto;
-      if (!p) throw new GliaToolError("No chat geral, informe `projeto` para a tarefa.");
-      const col = args.coluna ? resolveColuna(p, args.coluna) : colunasDe(p)[0];
-      const assignees = args.responsaveis?.length ? await Promise.all(args.responsaveis.map(async (r) => comoResponsavel(await resolveMembro(ctx, r)))) : [];
-      const fase = args.fase ? await resolveFase(ctx, p, args.fase) : null;
-      const titulo = args.titulo?.trim() || suggestTaskTitle(m.text) || "Tarefa do chat";
-      const taskId = await createTask(ctx.wsId, {
-        projectId: p.id,
-        title: titulo,
-        description: (args.descricao ?? m.text).trim(),
-        status: col.id,
-        priority: args.prioridade ? lerPrioridade(args.prioridade) : "med",
-        dueDate: lerData(args.prazo, "Prazo") ?? null,
-        assignees,
-        phaseId: fase?.id ?? null,
-        sourceMessage: {
-          channelKind: c.canal.kind,
-          ...c.canal.kind === "project" && c.canal.projectId ? { projectId: c.canal.projectId } : {},
-          messageId: m.id,
-          parentId: m.parentId ?? null
-        }
-      });
-      const t = await lerTarefa(ctx, p, taskId);
-      await linkMessageToTask(ctx.wsId, c.canal, m.id, { id: taskId, projectId: p.id, code: formatTaskCode(p.code, t.seq) }).catch(() => {
-      });
-      await notifyMessageBecameTask(contextoDoChat(ctx, c), m, { id: taskId, title: t.title, projectId: p.id });
-      const avisados = await avisarResponsaveis(ctx, p, taskId, t.title, [], assignees);
-      const aviso = avisados.length ? `
-Avisei: ${await nomes(ctx, avisados)}.` : "";
-      return `A mensagem de ${m.authorName} virou **${codigo(p, t)}** em "${col.label}" de ${p.name}.
-${linhaTarefa(p, t)}
-${link.tarefa(p, t)}${aviso}`;
-    })
-  );
-}
-var workspaceParam5, canalParam, mensagemParam, colecao;
-var init_chat = __esm({
-  "mcp/src/tools/chat.ts"() {
-    "use strict";
-    init_firestore();
-    init_zod();
-    init_notify();
-    init_parse();
-    init_queries2();
-    init_queries();
-    init_firestore_paths();
-    init_task_code();
-    init_session();
-    init_context();
-    init_format2();
-    init_glia();
-    init_comum();
-    workspaceParam5 = external_exports.string().optional().describe("Nome ou id da workspace (opcional quando h\xE1 uma s\xF3).");
-    canalParam = external_exports.string().optional().describe('"geral" (o chat da workspace, padr\xE3o) ou o projeto (nome/sigla) para o canal dele.');
-    mensagemParam = external_exports.string().describe("Id da mensagem (ler_chat mostra).");
-    colecao = (wsId, c) => c.kind === "project" && c.projectId ? wsProjectChatCol(wsId, c.projectId) : wsChatCol(wsId);
+    ONDE = ["projetos", "tarefas", "anotacoes", "sugestoes"];
   }
 });
 
@@ -42373,16 +41847,12 @@ async function varrerPrazosDeAnotacao(uid) {
 }
 function destino(n) {
   if (n.type === "note_due" && n.noteId) return link.anotacaoCurta(n.noteId);
-  if (n.channelKind) {
-    const canal = n.channelKind === "global" ? channelFromKey("global") : channelFromKey(n.projectId || "global");
-    return link.chat(canal, n.messageId);
-  }
   if (n.projectId && n.taskId) return link.tarefa({ id: n.projectId }, { id: n.taskId });
   return null;
 }
 function linhaNotificacao(n) {
   const oque = n.type === "note_due" && n.actorUid === n.recipientUid ? "marcou para revisar a anota\xE7\xE3o" : O_QUE[n.type] ?? n.type;
-  const sobre = n.type === "note_due" ? ` "${n.noteTitle ?? ""}"${n.projectName ? ` (${n.projectName})` : ""} \u2014 prazo chegou` : n.type === "reaction" ? ` com "${n.sticker ?? "?"}" em "${n.taskTitle || n.excerpt || "sua fala"}"` : n.channelKind ? `${n.channelKind === "global" ? " (chat geral)" : ` (#${n.projectName})`}${n.excerpt ? `: "${n.excerpt}"` : ""}${n.type === "chat_task_created" && n.taskTitle ? ` \u2192 ${n.taskTitle}` : ""}` : ` "${n.taskTitle}"${n.projectName ? ` (${n.projectName})` : ""}`;
+  const sobre = n.type === "note_due" ? ` "${n.noteTitle ?? ""}"${n.projectName ? ` (${n.projectName})` : ""} \u2014 prazo chegou` : n.type === "reaction" ? ` com "${n.sticker ?? "?"}" em "${n.taskTitle}"` : ` "${n.taskTitle}"${n.projectName ? ` (${n.projectName})` : ""}`;
   const ir = destino(n);
   return `- ${n.read ? "" : "[n\xE3o lida] "}${dataHora(n.createdAt)} **${n.actorName}** ${oque}${sobre}${ir ? ` \u2014 ${ir}` : ""}  \`${n.id}\``;
 }
@@ -42391,7 +41861,7 @@ function registerNotificacaoTools(server) {
     "listar_notificacoes",
     {
       title: "Ver minhas notifica\xE7\xF5es",
-      description: 'O sino da Glia: quem te atribuiu tarefa, te citou, reagiu ou respondeu no chat, e as anota\xE7\xF5es cujo prazo de revis\xE3o chegou ("revisar anota\xE7\xE3o") \u2014 mais recentes primeiro, com o link de cada uma. Por padr\xE3o s\xF3 as n\xE3o lidas. Bom ponto de partida para "o que preciso ver hoje?".',
+      description: 'O sino da Glia: quem te atribuiu tarefa, te citou ou reagiu, e as anota\xE7\xF5es cujo prazo de revis\xE3o chegou ("revisar anota\xE7\xE3o") \u2014 mais recentes primeiro, com o link de cada uma. Por padr\xE3o s\xF3 as n\xE3o lidas. Bom ponto de partida para "o que preciso ver hoje?".',
       inputSchema: {
         todas: external_exports.boolean().optional().describe("Tamb\xE9m as j\xE1 lidas (padr\xE3o: s\xF3 n\xE3o lidas)."),
         limite: external_exports.number().int().min(1).max(100).optional().describe("Padr\xE3o 20.")
@@ -42402,7 +41872,7 @@ function registerNotificacaoTools(server) {
       await varrerPrazosDeAnotacao(eu.uid);
       const n = limite ?? 20;
       const snap = await getDocs(query(notificationsCol(eu.uid), orderBy("createdAt", "desc"), limit(todas ? n : Math.max(n, 100))));
-      let lista = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      let lista = snap.docs.map((d) => ({ id: d.id, ...d.data() })).filter((x) => !ehAvisoDoChatAntigo(x));
       if (!todas) lista = lista.filter((x) => !x.read);
       lista = lista.slice(0, n);
       if (lista.length === 0) return todas ? "Nenhuma notifica\xE7\xE3o." : "Nenhuma notifica\xE7\xE3o n\xE3o lida.";
@@ -42438,10 +41908,9 @@ var init_notificacoes = __esm({
     "use strict";
     init_firestore();
     init_zod();
-    init_queries9();
+    init_queries8();
     init_prazo();
     init_firestore_paths();
-    init_models();
     init_session();
     init_context();
     init_format2();
@@ -42452,9 +41921,6 @@ var init_notificacoes = __esm({
       checklist_assigned: "te passou uma subtarefa em",
       task_mentioned: "te citou num coment\xE1rio de",
       reaction: "reagiu",
-      chat_mentioned: "te citou no chat",
-      chat_replied: "respondeu no chat",
-      chat_task_created: "transformou sua mensagem na tarefa",
       note_due: "pediu para voc\xEA revisar a anota\xE7\xE3o"
     };
     CARENCIA_MS = 10 * 6e4;
@@ -42486,7 +41952,7 @@ async function descreverRetrato(ctx, p, token) {
       linhas.push(`  ${String(i + 1).padStart(2, "0")}. ${f.nome} \xB7 ${janela} \xB7 ${f.pct}% \xB7 ${l.statusLabel}`);
     });
   }
-  linhas.push("No link: nome, descri\xE7\xE3o, fim previsto, fases com datas, progresso e entreg\xE1veis. Fora: tarefas, respons\xE1veis, chat e anota\xE7\xF5es.");
+  linhas.push("No link: nome, descri\xE7\xE3o, fim previsto, fases com datas, progresso e entreg\xE1veis. Fora: tarefas, respons\xE1veis, coment\xE1rios e anota\xE7\xF5es.");
   return linhas.join("\n");
 }
 function registerStatusTools(server) {
@@ -42499,7 +41965,7 @@ function registerStatusTools(server) {
         projeto: projetoParam,
         ativo: external_exports.boolean().optional().describe("true p\xF5e o projeto no painel p\xFAblico; false tira. Omitido = consultar."),
         fim_previsto: external_exports.string().optional().describe("Fim previsto do projeto, AAAA-MM-DD. String vazia apaga (volta a valer o fim da \xFAltima fase)."),
-        workspace: workspaceParam6
+        workspace: workspaceParam5
       }
     },
     ({ projeto, ativo, fim_previsto, workspace }) => executar(async () => {
@@ -42545,7 +42011,7 @@ function registerStatusTools(server) {
     })
   );
 }
-var workspaceParam6;
+var workspaceParam5;
 var init_status = __esm({
   "mcp/src/tools/status.ts"() {
     "use strict";
@@ -42553,7 +42019,7 @@ var init_status = __esm({
     init_zod();
     init_queries();
     init_gantt();
-    init_queries4();
+    init_queries3();
     init_snapshot();
     init_ritmo();
     init_context();
@@ -42561,7 +42027,7 @@ var init_status = __esm({
     init_glia();
     init_comum();
     init_projetos();
-    workspaceParam6 = external_exports.string().optional().describe("Nome ou id da workspace (opcional quando h\xE1 uma s\xF3).");
+    workspaceParam5 = external_exports.string().optional().describe("Nome ou id da workspace (opcional quando h\xE1 uma s\xF3).");
   }
 });
 
@@ -42606,7 +42072,7 @@ function registerSugestaoTools(server) {
       inputSchema: {
         projeto: projetoParam,
         ativo: external_exports.boolean().optional().describe("true liga/religa o link; false desliga. Omitido = s\xF3 consultar (criando se n\xE3o existir)."),
-        workspace: workspaceParam7
+        workspace: workspaceParam6
       }
     },
     ({ projeto, ativo, workspace }) => executar(async () => {
@@ -42637,7 +42103,7 @@ function registerSugestaoTools(server) {
         projeto: projetoParam,
         status: external_exports.string().optional().describe("Filtrar: recebida | em an\xE1lise | planejada | conclu\xEDda | recusada."),
         incluir_ocultas: external_exports.boolean().optional().describe("Tamb\xE9m as que o time ocultou ou uniu a outra (padr\xE3o: n\xE3o)."),
-        workspace: workspaceParam7
+        workspace: workspaceParam6
       }
     },
     ({ projeto, status, incluir_ocultas, workspace }) => executar(async () => {
@@ -42664,7 +42130,7 @@ ${listaSugestoes(lista)}`;
         projeto: projetoParam,
         sugestao: sugestaoParam,
         imagens: external_exports.boolean().optional().describe("Trazer os prints em tamanho cheio (padr\xE3o: sim)."),
-        workspace: workspaceParam7
+        workspace: workspaceParam6
       }
     },
     ({ projeto, sugestao, imagens, workspace }) => executar(async () => {
@@ -42692,7 +42158,7 @@ ${listaSugestoes(lista)}`;
         projeto: projetoParam,
         titulo: external_exports.string().min(1),
         descricao: external_exports.string().min(1).describe("O problema ou a ideia, com contexto suficiente para o time avaliar."),
-        workspace: workspaceParam7
+        workspace: workspaceParam6
       }
     },
     ({ projeto, titulo, descricao, workspace }) => executar(async () => {
@@ -42724,7 +42190,7 @@ Portal: ${link.portal(pp.portal.id)}`;
         oculta: external_exports.boolean().optional().describe("true tira do mural p\xFAblico (o time continua vendo); false reexibe."),
         titulo: external_exports.string().optional().describe("S\xF3 se voc\xEA for o autor da sugest\xE3o."),
         descricao: external_exports.string().optional().describe("S\xF3 se voc\xEA for o autor da sugest\xE3o."),
-        workspace: workspaceParam7
+        workspace: workspaceParam6
       }
     },
     ({ projeto, sugestao, status, resposta, oculta, titulo, descricao, workspace }) => executar(async () => {
@@ -42768,7 +42234,7 @@ Portal: ${link.portal(pp.portal.id)}`;
         prazo: external_exports.string().optional().describe("AAAA-MM-DD"),
         responsaveis: external_exports.array(external_exports.string()).optional().describe("Padr\xE3o: o usu\xE1rio logado."),
         fase: external_exports.string().optional().describe("Fase do roadmap (nome ou id)."),
-        workspace: workspaceParam7
+        workspace: workspaceParam6
       }
     },
     ({ projeto, sugestao, titulo, coluna, prioridade, prazo, responsaveis: responsaveis2, fase, workspace }) => executar(async () => {
@@ -42809,7 +42275,7 @@ ${link.tarefa(p, t)}${aviso}`;
         projeto: projetoParam,
         duplicada: sugestaoParam.describe("A sugest\xE3o repetida (sai do mural)."),
         principal: sugestaoParam.describe("A sugest\xE3o que fica e recebe os votos."),
-        workspace: workspaceParam7
+        workspace: workspaceParam6
       }
     },
     ({ projeto, duplicada, principal, workspace }) => executar(async () => {
@@ -42833,7 +42299,7 @@ ${link.tarefa(p, t)}${aviso}`;
         projeto: projetoParam,
         sugestao: sugestaoParam,
         votar: external_exports.boolean().optional().describe("true = votar (padr\xE3o), false = tirar o voto."),
-        workspace: workspaceParam7
+        workspace: workspaceParam6
       }
     },
     ({ projeto, sugestao, votar, workspace }) => executar(async () => {
@@ -42853,7 +42319,7 @@ ${link.tarefa(p, t)}${aviso}`;
     {
       title: "Excluir sugest\xE3o",
       description: "Apaga a sugest\xE3o e os prints dela de vez. Para s\xF3 tirar do mural, prefira atualizar_sugestao com oculta=true. Confirme com o usu\xE1rio antes.",
-      inputSchema: { projeto: projetoParam, sugestao: sugestaoParam, workspace: workspaceParam7 }
+      inputSchema: { projeto: projetoParam, sugestao: sugestaoParam, workspace: workspaceParam6 }
     },
     ({ projeto, sugestao, workspace }) => executar(async () => {
       const ctx = await contexto(workspace);
@@ -42864,14 +42330,14 @@ ${link.tarefa(p, t)}${aviso}`;
     })
   );
 }
-var workspaceParam7, sugestaoParam;
+var workspaceParam6, sugestaoParam;
 var init_sugestoes = __esm({
   "mcp/src/tools/sugestoes.ts"() {
     "use strict";
     init_zod();
-    init_parse();
+    init_mencoes();
     init_queries();
-    init_queries3();
+    init_queries2();
     init_task_code();
     init_models();
     init_session();
@@ -42880,7 +42346,7 @@ var init_sugestoes = __esm({
     init_glia();
     init_comum();
     init_projetos();
-    workspaceParam7 = external_exports.string().optional().describe("Nome ou id da workspace (opcional quando h\xE1 uma s\xF3).");
+    workspaceParam6 = external_exports.string().optional().describe("Nome ou id da workspace (opcional quando h\xE1 uma s\xF3).");
     sugestaoParam = external_exports.string().describe("T\xEDtulo (ou parte \xFAnica dele) ou id da sugest\xE3o (listar_sugestoes mostra).");
   }
 });
@@ -42902,15 +42368,6 @@ function conexoesLegiveis(conns, todas, projetos) {
     return { tipo: c.linkType, rotulo: `projeto ${p.name}`, aberta: p.status !== "archived" && p.phase !== "concluido" };
   });
 }
-async function citacoes(ctx, p, t) {
-  const achadas = await fetchTaskDiscussions(ctx.wsId, p.id, t.id).catch(() => []);
-  return achadas.map(({ message: message2, channel }) => ({
-    canal: channel.kind === "global" ? "Chat geral" : `#${p.name}`,
-    autor: message2.authorName,
-    quando: dataHora(message2.createdAt),
-    texto: message2.text
-  }));
-}
 function registerTarefaTools(server) {
   server.registerTool(
     "listar_tarefas",
@@ -42923,7 +42380,7 @@ function registerTarefaTools(server) {
         coluna: external_exports.string().optional().describe('Filtrar por coluna do Kanban (id ou nome, ex. "Em Andamento").'),
         minhas: external_exports.boolean().optional().describe("S\xF3 as tarefas em que o usu\xE1rio logado \xE9 respons\xE1vel."),
         fase: external_exports.string().optional().describe("S\xF3 as tarefas vinculadas a esta fase (nome ou id)."),
-        workspace: workspaceParam8
+        workspace: workspaceParam7
       }
     },
     ({ projeto, pendentes, coluna, minhas, fase, workspace }) => executar(async () => {
@@ -42969,7 +42426,7 @@ function registerTarefaTools(server) {
         pendentes: external_exports.boolean().optional().describe("S\xF3 as n\xE3o conclu\xEDdas (padr\xE3o: true)."),
         prioridade: external_exports.string().optional().describe("baixa | m\xE9dia | alta"),
         tag: external_exports.string().optional(),
-        workspace: workspaceParam8
+        workspace: workspaceParam7
       }
     },
     (args) => executar(async () => {
@@ -43044,37 +42501,35 @@ ${linhas.join("\n")}${resto}`;
     "ver_tarefa",
     {
       title: "Ver uma tarefa por inteiro",
-      description: "Tudo de uma tarefa: descri\xE7\xE3o, subtarefas (com ids), coment\xE1rios (com ids), depend\xEAncias e conex\xF5es, fase, respons\xE1veis, onde foi citada no chat e o link para abrir na Glia. Leia antes de mexer numa tarefa.",
+      description: "Tudo de uma tarefa: descri\xE7\xE3o, subtarefas (com ids), coment\xE1rios (com ids), depend\xEAncias e conex\xF5es, fase, respons\xE1veis e o link para abrir na Glia. Leia antes de mexer numa tarefa.",
       inputSchema: {
         tarefa: tarefaParam,
         projeto: external_exports.string().optional().describe("Projeto (nome/sigla/id) \u2014 s\xF3 necess\xE1rio quando `tarefa` \xE9 um id, n\xE3o um c\xF3digo."),
-        workspace: workspaceParam8
+        workspace: workspaceParam7
       }
     },
     ({ tarefa, projeto, workspace }) => executar(async () => {
       const ctx = await contexto(workspace);
       const { projeto: p, tarefa: t } = await resolveTarefa(ctx, tarefa, projeto);
       const temConexoes = (t.connections?.length ?? 0) > 0;
-      const [mensagens, deps, fases, todas, citadas] = await Promise.all([
+      const [mensagens, deps, fases, todas] = await Promise.all([
         fetchTaskMessages(ctx.wsId, p.id, t.id),
         dependenciasAbertas(ctx, t),
         t.phaseId ? fetchPhases(ctx.wsId, p.id) : Promise.resolve([]),
-        temConexoes ? todasAsTarefas(ctx, true) : Promise.resolve([]),
-        citacoes(ctx, p, t)
+        temConexoes ? todasAsTarefas(ctx, true) : Promise.resolve([])
       ]);
       const fase = t.phaseId ? fases.find((f) => f.id === t.phaseId) ?? null : null;
       const conexoes = temConexoes ? conexoesLegiveis(t.connections, todas, await ctx.projetos(true)) : [];
-      return detalheTarefa(p, t, mensagens, deps, fase, { link: link.tarefa(p, t), conexoes, citacoes: citadas });
+      return detalheTarefa(p, t, mensagens, deps, fase, { link: link.tarefa(p, t), conexoes });
     })
   );
 }
-var workspaceParam8, tarefaParam;
+var workspaceParam7, tarefaParam;
 var init_tarefas = __esm({
   "mcp/src/tools/tarefas.ts"() {
     "use strict";
     init_zod();
-    init_parse();
-    init_queries2();
+    init_mencoes();
     init_queries();
     init_models();
     init_context();
@@ -43082,7 +42537,7 @@ var init_tarefas = __esm({
     init_glia();
     init_comum();
     init_projetos();
-    workspaceParam8 = external_exports.string().optional().describe("Nome ou id da workspace (opcional quando h\xE1 uma s\xF3).");
+    workspaceParam7 = external_exports.string().optional().describe("Nome ou id da workspace (opcional quando h\xE1 uma s\xF3).");
     tarefaParam = external_exports.string().describe("C\xF3digo p\xFAblico da tarefa (ex. IC-25) ou o id do documento.");
   }
 });
@@ -43150,7 +42605,7 @@ function registerTarefaEscritaTools(server) {
     {
       title: "Criar tarefa",
       description: 'Cria UMA tarefa num projeto e devolve o c\xF3digo dela (ex. IC-31) \u2014 para duas ou mais, use criar_tarefas (uma chamada s\xF3). `responsaveis` \xE9 obrigat\xF3rio: se o pedido n\xE3o diz quem faz, PERGUNTE ao usu\xE1rio ("eu" = ele pr\xF3prio). A descri\xE7\xE3o \xE9 contexto (porqu\xEA, crit\xE9rio de pronto); os passos v\xE3o em `subtarefas`, um por item \u2014 descri\xE7\xE3o com lista de passos e sem subtarefas \xE9 recusada. Respons\xE1veis novos s\xE3o notificados.',
-      inputSchema: { projeto: projetoParam, ...camposDaTarefa, workspace: workspaceParam9 }
+      inputSchema: { projeto: projetoParam, ...camposDaTarefa, workspace: workspaceParam8 }
     },
     ({ projeto, workspace, ...campos }) => executar(async () => {
       const fora = passosForaDoLugar(campos);
@@ -43180,7 +42635,7 @@ ${link.tarefa(p, t)}${aviso}`;
       inputSchema: {
         projeto: projetoParam,
         tarefas: external_exports.array(tarefaNova).min(1).max(MAX_NOVAS).describe("As tarefas, na ordem em que devem ser numeradas."),
-        workspace: workspaceParam9
+        workspace: workspaceParam8
       }
     },
     ({ projeto, tarefas, workspace }) => executar(async () => {
@@ -43239,7 +42694,7 @@ ${linhas.join("\n")}${aviso}`;
         tags: external_exports.array(external_exports.string()).optional().describe("Substitui a lista inteira de tags."),
         fase: external_exports.string().optional().describe("Fase (nome ou id). String vazia desvincula."),
         responsaveis: responsaveisParam.describe("Substitui a lista inteira de respons\xE1veis."),
-        workspace: workspaceParam9
+        workspace: workspaceParam8
       }
     },
     ({ tarefa, projeto, titulo, descricao, prioridade, prazo, inicio, tags, fase, responsaveis: responsaveis2, workspace }) => executar(async () => {
@@ -43310,7 +42765,7 @@ ${linhaTarefa(p, depois)}${aviso}`;
         coluna: external_exports.string().describe('Coluna de destino (id ou nome, ex. "Conclu\xEDdo") \u2014 a atual, para s\xF3 reordenar.'),
         posicao: external_exports.number().int().min(1).optional().describe("Posi\xE7\xE3o na coluna (1 = topo). Padr\xE3o: no fim."),
         projeto: projetoOpcional2,
-        workspace: workspaceParam9
+        workspace: workspaceParam8
       }
     },
     ({ tarefa, coluna, posicao, projeto, workspace }) => executar(async () => {
@@ -43334,7 +42789,7 @@ ${linhaTarefa(p, depois)}${aviso}`;
         subtarefa: external_exports.string().describe("Id ou texto (ou parte \xFAnica do texto) da subtarefa."),
         feito: external_exports.boolean().optional().describe("true = feita (padr\xE3o), false = reabrir."),
         projeto: projetoOpcional2,
-        workspace: workspaceParam9
+        workspace: workspaceParam8
       }
     },
     ({ tarefa, subtarefa, feito, projeto, workspace }) => executar(async () => {
@@ -43359,7 +42814,7 @@ ${linhaTarefa(p, depois)}${aviso}`;
         texto: external_exports.string().min(1),
         responsavel: external_exports.string().optional().describe("Nome, e-mail ou uid de quem fica com a subtarefa."),
         projeto: projetoOpcional2,
-        workspace: workspaceParam9
+        workspace: workspaceParam8
       }
     },
     ({ tarefa, texto, responsavel, projeto, workspace }) => executar(async () => {
@@ -43378,12 +42833,12 @@ ${linhaTarefa(p, depois)}${aviso}`;
     "comentar_tarefa",
     {
       title: "Comentar na tarefa",
-      description: "Escreve um coment\xE1rio no chat da tarefa, com o nome do usu\xE1rio logado. Use @Nome para citar algu\xE9m (a pessoa \xE9 notificada). Registre aqui o que foi feito antes de mover para conclu\xEDdo.",
+      description: "Escreve um coment\xE1rio na tarefa, com o nome do usu\xE1rio logado. Use @Nome para citar algu\xE9m (a pessoa \xE9 notificada). Registre aqui o que foi feito antes de mover para conclu\xEDdo.",
       inputSchema: {
         tarefa: tarefaParam,
         texto: external_exports.string().min(1),
         projeto: projetoOpcional2,
-        workspace: workspaceParam9
+        workspace: workspaceParam8
       }
     },
     ({ tarefa, texto, projeto, workspace }) => executar(async () => {
@@ -43404,14 +42859,14 @@ ${linhaTarefa(p, depois)}${aviso}`;
     })
   );
 }
-var workspaceParam9, projetoOpcional2, prazoParam2, inicioParam, responsaveisParam, lerPrazo, ITEM_DE_LISTA, camposDaTarefa, tarefaNova, MAX_NOVAS;
+var workspaceParam8, projetoOpcional2, prazoParam2, inicioParam, responsaveisParam, lerPrazo, ITEM_DE_LISTA, camposDaTarefa, tarefaNova, MAX_NOVAS;
 var init_tarefas_escrita = __esm({
   "mcp/src/tools/tarefas-escrita.ts"() {
     "use strict";
     init_zod();
     init_queries();
     init_statusChange();
-    init_parse();
+    init_mencoes();
     init_task_code();
     init_utils();
     init_models();
@@ -43422,7 +42877,7 @@ var init_tarefas_escrita = __esm({
     init_comum();
     init_projetos();
     init_tarefas();
-    workspaceParam9 = external_exports.string().optional().describe("Nome ou id da workspace (opcional quando h\xE1 uma s\xF3).");
+    workspaceParam8 = external_exports.string().optional().describe("Nome ou id da workspace (opcional quando h\xE1 uma s\xF3).");
     projetoOpcional2 = external_exports.string().optional().describe("Projeto (nome/sigla/id) \u2014 s\xF3 necess\xE1rio quando `tarefa` \xE9 um id, n\xE3o um c\xF3digo.");
     prazoParam2 = external_exports.string().optional().describe("Prazo no formato AAAA-MM-DD. String vazia remove o prazo.");
     inicioParam = external_exports.string().optional().describe("In\xEDcio no formato AAAA-MM-DD (opcional). String vazia remove.");
@@ -43468,7 +42923,7 @@ function registerTarefaExtrasTools(server) {
     {
       title: "Excluir tarefa",
       description: "Apaga a tarefa e os coment\xE1rios dela de vez (n\xE3o h\xE1 lixeira; o n\xFAmero do c\xF3digo n\xE3o \xE9 reaproveitado). Para tirar do caminho sem apagar, mova para a conclus\xE3o. Confirme com o usu\xE1rio antes.",
-      inputSchema: { tarefa: tarefaParam, projeto: projetoOpcional3, workspace: workspaceParam10 }
+      inputSchema: { tarefa: tarefaParam, projeto: projetoOpcional3, workspace: workspaceParam9 }
     },
     ({ tarefa, projeto, workspace }) => executar(async () => {
       const ctx = await contexto(workspace);
@@ -43489,7 +42944,7 @@ function registerTarefaExtrasTools(server) {
         responsavel: external_exports.string().optional().describe("Nome, e-mail ou uid. String vazia tira o respons\xE1vel."),
         remover: external_exports.boolean().optional().describe("true apaga a subtarefa."),
         projeto: projetoOpcional3,
-        workspace: workspaceParam10
+        workspace: workspaceParam9
       }
     },
     ({ tarefa, subtarefa, texto, responsavel, remover, projeto, workspace }) => executar(async () => {
@@ -43540,7 +42995,7 @@ function registerTarefaExtrasTools(server) {
         alvo: external_exports.string().describe('Tarefa (IC-3) ou projeto ("projeto:Nome" ou o nome) do outro lado.'),
         tipo: external_exports.enum(["depende_de", "relacionada"]).describe("depende_de = s\xF3 conclui depois do alvo; relacionada = refer\xEAncia."),
         remover: external_exports.boolean().optional(),
-        workspace: workspaceParam10
+        workspace: workspaceParam9
       }
     },
     ({ tarefa, projeto_origem, alvo, tipo, remover, workspace }) => executar(async () => {
@@ -43588,12 +43043,12 @@ function registerTarefaExtrasTools(server) {
     "excluir_comentario",
     {
       title: "Apagar coment\xE1rio da tarefa",
-      description: "Apaga um coment\xE1rio SEU do chat da tarefa (o id aparece no ver_tarefa). Coment\xE1rio de outra pessoa n\xE3o se apaga por aqui.",
+      description: "Apaga um coment\xE1rio SEU da tarefa (o id aparece no ver_tarefa). Coment\xE1rio de outra pessoa n\xE3o se apaga por aqui.",
       inputSchema: {
         tarefa: tarefaParam,
         comentario: external_exports.string().describe("Id do coment\xE1rio (ver_tarefa mostra)."),
         projeto: projetoOpcional3,
-        workspace: workspaceParam10
+        workspace: workspaceParam9
       }
     },
     ({ tarefa, comentario, projeto, workspace }) => executar(async () => {
@@ -43610,61 +43065,49 @@ function registerTarefaExtrasTools(server) {
     "reagir",
     {
       title: "Reagir com figurinha",
-      description: `Reage com uma figurinha (${Object.keys(FIGURINHAS).join(", ")}) ao cart\xE3o de uma tarefa (a comemora\xE7\xE3o da conclus\xE3o), a um coment\xE1rio da tarefa ou a uma mensagem do chat. Quem recebe a rea\xE7\xE3o \xE9 avisado. \`remover: true\` desfaz.`,
+      description: `Reage com uma figurinha (${Object.keys(FIGURINHAS).join(", ")}) ao cart\xE3o de uma tarefa (a comemora\xE7\xE3o da conclus\xE3o) ou a um coment\xE1rio da tarefa. Quem recebe a rea\xE7\xE3o \xE9 avisado. \`remover: true\` desfaz.`,
       inputSchema: {
         figurinha: external_exports.string().describe(Object.keys(FIGURINHAS).join(" | ")),
-        tarefa: external_exports.string().optional().describe("Reagir ao cart\xE3o desta tarefa (ou a um coment\xE1rio dela, com `comentario`)."),
+        tarefa: external_exports.string().describe("Reagir ao cart\xE3o desta tarefa (ou a um coment\xE1rio dela, com `comentario`)."),
         comentario: external_exports.string().optional().describe("Id do coment\xE1rio da tarefa."),
-        mensagem: external_exports.string().optional().describe("Id da mensagem do chat (ler_chat mostra)."),
-        canal: external_exports.string().optional().describe('Canal da mensagem: "geral" (padr\xE3o) ou o projeto.'),
         remover: external_exports.boolean().optional(),
-        workspace: workspaceParam10
+        workspace: workspaceParam9
       }
     },
-    ({ figurinha, tarefa, comentario, mensagem, canal, remover, workspace }) => executar(async () => {
+    ({ figurinha, tarefa, comentario, remover, workspace }) => executar(async () => {
       const ctx = await contexto(workspace);
       const emocao = lerFigurinha(figurinha);
       const reagindo = !remover;
       const ator = { actorUid: ctx.eu.uid, actorName: nomeDe(ctx.eu), actorPhoto: fotoDe(ctx.eu) };
-      if (mensagem) {
-        const c = await resolveCanal(ctx, canal);
-        const m = await lerMensagem(ctx, c, mensagem);
-        await toggleChatReaction(ctx.wsId, c.canal, m.id, emocao, ctx.eu.uid, reagindo);
-        if (reagindo) await notifyChatReaction(contextoDoChat(ctx, c), m, emocao);
-        return `${reagindo ? "Reagi" : "Tirei a rea\xE7\xE3o"} "${FIGURINHAS[emocao]}" na mensagem de ${m.authorName} em ${c.nome}.`;
-      }
-      if (!tarefa) throw new GliaToolError("Informe `tarefa` (cart\xE3o ou coment\xE1rio) ou `mensagem` (chat).");
       const { projeto: p, tarefa: t } = await resolveTarefa(ctx, tarefa);
-      const base3 = { ...ator, type: "reaction", sticker: emocao, wsId: ctx.wsId, projectId: p.id, projectName: p.name, taskId: t.id, taskTitle: t.title };
+      const base2 = { ...ator, type: "reaction", sticker: emocao, wsId: ctx.wsId, projectId: p.id, projectName: p.name, taskId: t.id, taskTitle: t.title };
       if (comentario) {
         const m = (await fetchTaskMessages(ctx.wsId, p.id, t.id)).find((x) => x.id === comentario.trim());
         if (!m) throw new GliaToolError(`Coment\xE1rio ${comentario} n\xE3o existe em ${codigo(p, t)}.`);
         await toggleMessageReaction(ctx.wsId, p.id, t.id, m.id, emocao, ctx.eu.uid, reagindo);
-        if (reagindo && m.authorUid !== ctx.eu.uid) await createNotification({ ...base3, recipientUid: m.authorUid }).catch(() => {
+        if (reagindo && m.authorUid !== ctx.eu.uid) await createNotification({ ...base2, recipientUid: m.authorUid }).catch(() => {
         });
         return `${reagindo ? "Reagi" : "Tirei a rea\xE7\xE3o"} "${FIGURINHAS[emocao]}" no coment\xE1rio de ${m.authorName} em **${codigo(p, t)}**.`;
       }
       await toggleTaskReaction(ctx.wsId, p.id, t.id, emocao, ctx.eu.uid, reagindo);
       const alvos = reagindo ? taskAssigneeUids(t).filter((uid) => uid !== ctx.eu.uid) : [];
-      await Promise.all(alvos.map((uid) => createNotification({ ...base3, recipientUid: uid }).catch(() => {
+      await Promise.all(alvos.map((uid) => createNotification({ ...base2, recipientUid: uid }).catch(() => {
       })));
       const aviso = alvos.length ? ` Avisei: ${await nomes(ctx, alvos)}.` : "";
       return `${reagindo ? "Reagi" : "Tirei a rea\xE7\xE3o"} "${FIGURINHAS[emocao]}" no cart\xE3o de **${codigo(p, t)}**.${aviso}`;
     })
   );
 }
-var workspaceParam10, projetoOpcional3;
+var workspaceParam9, projetoOpcional3;
 var init_tarefas_extras = __esm({
   "mcp/src/tools/tarefas-extras.ts"() {
     "use strict";
     init_firestore();
     init_zod();
-    init_queries2();
-    init_notify();
+    init_queries7();
     init_queries8();
-    init_queries9();
     init_queries();
-    init_queries6();
+    init_queries5();
     init_task_code();
     init_models();
     init_session();
@@ -43672,7 +43115,7 @@ var init_tarefas_extras = __esm({
     init_glia();
     init_comum();
     init_tarefas();
-    workspaceParam10 = external_exports.string().optional().describe("Nome ou id da workspace (opcional quando h\xE1 uma s\xF3).");
+    workspaceParam9 = external_exports.string().optional().describe("Nome ou id da workspace (opcional quando h\xE1 uma s\xF3).");
     projetoOpcional3 = external_exports.string().optional().describe("Projeto (nome/sigla/id) \u2014 s\xF3 necess\xE1rio quando `tarefa` \xE9 um id, n\xE3o um c\xF3digo.");
   }
 });
@@ -43879,9 +43322,9 @@ function registerTarefaLoteTools(server) {
         if (!pl.coluna) continue;
         const p = pl.alvo.projeto;
         const chave = `${p.id}|${pl.coluna.id}`;
-        const base3 = maiorOrdem.get(chave) ?? (inteiros.get(p.id) ?? []).filter((t) => t.status === pl.coluna.id).reduce((m, t) => Math.max(m, t.order), -1);
-        pl.patch.order = base3 + 1;
-        maiorOrdem.set(chave, base3 + 1);
+        const base2 = maiorOrdem.get(chave) ?? (inteiros.get(p.id) ?? []).filter((t) => t.status === pl.coluna.id).reduce((m, t) => Math.max(m, t.order), -1);
+        pl.patch.order = base2 + 1;
+        maiorOrdem.set(chave, base2 + 1);
       }
       const membros = validos.some((pl) => pl.comentario) ? await ctx.membros() : [];
       const ops = validos.map((pl) => ({
@@ -43919,11 +43362,11 @@ var init_tarefas_lote = __esm({
     "use strict";
     init_firestore();
     init_zod();
-    init_queries7();
-    init_parse();
+    init_queries6();
+    init_mencoes();
     init_queries();
     init_statusChange();
-    init_queries6();
+    init_queries5();
     init_firestore_paths();
     init_task_code();
     init_utils();
@@ -43940,7 +43383,7 @@ var init_tarefas_lote = __esm({
       projeto: external_exports.string().optional().describe("Projeto (nome/sigla/id) \u2014 s\xF3 quando `tarefa` \xE9 um id, n\xE3o um c\xF3digo."),
       subtarefas_feitas: external_exports.array(external_exports.string()).optional().describe("Subtarefas a marcar como feitas (id ou texto, como em marcar_subtarefa)."),
       subtarefas_novas: external_exports.array(external_exports.union([external_exports.string(), external_exports.object({ texto: external_exports.string().min(1), responsavel: external_exports.string().optional() })])).optional().describe("Subtarefas a acrescentar: texto, ou {texto, responsavel} quando a parte \xE9 de outra pessoa. \xC9 assim que se quebra em passos uma tarefa que ficou com tudo na descri\xE7\xE3o."),
-      comentario: external_exports.string().optional().describe("Coment\xE1rio no chat da tarefa (@Nome avisa a pessoa). Gravado junto com o resto do item."),
+      comentario: external_exports.string().optional().describe("Coment\xE1rio na tarefa (@Nome avisa a pessoa). Gravado junto com o resto do item."),
       prioridade: external_exports.string().optional().describe("baixa | m\xE9dia | alta"),
       prazo: external_exports.string().optional().describe("AAAA-MM-DD; string vazia remove o prazo."),
       coluna: external_exports.string().optional().describe("Coluna de destino (id ou nome). A tarefa vai para o fim da coluna.")
@@ -44022,7 +43465,7 @@ ${descreverWorkspaces(lista)}`);
     {
       title: "Listar membros da workspace",
       description: "Quem est\xE1 na workspace (nome, e-mail, papel). Use para atribuir respons\xE1veis ou mencionar algu\xE9m com @Nome.",
-      inputSchema: { workspace: workspaceParam11 }
+      inputSchema: { workspace: workspaceParam10 }
     },
     ({ workspace }) => executar(async () => {
       const ctx = await contexto(workspace);
@@ -44038,7 +43481,7 @@ ${listaMembros(membros, ctx.eu.uid)}`;
       description: "Cria um link de convite para a workspace (vale 7 dias, uma pessoa por link). Quem abre e entra com o Google vira membro com o papel escolhido. S\xF3 dono/admin convida. Entregue o link ao usu\xE1rio para ele mandar.",
       inputSchema: {
         papel: external_exports.enum(["membro", "admin"]).optional().describe("Papel de quem entrar (padr\xE3o: membro)."),
-        workspace: workspaceParam11
+        workspace: workspaceParam10
       }
     },
     ({ papel, workspace }) => executar(async () => {
@@ -44055,7 +43498,7 @@ ${link.convite(ctx.wsId, token)}`;
     {
       title: "Listar convites pendentes",
       description: "Os links de convite ainda n\xE3o usados da workspace, com papel, quem criou, validade e o link. S\xF3 dono/admin.",
-      inputSchema: { workspace: workspaceParam11 }
+      inputSchema: { workspace: workspaceParam10 }
     },
     ({ workspace }) => executar(async () => {
       const ctx = await contexto(workspace);
@@ -44078,7 +43521,7 @@ ${linhas.join("\n")}`;
     {
       title: "Revogar convite",
       description: "Cancela um link de convite (o link para de funcionar). Use o token ou o link inteiro (listar_convites mostra).",
-      inputSchema: { convite: external_exports.string().describe("Token ou link do convite."), workspace: workspaceParam11 }
+      inputSchema: { convite: external_exports.string().describe("Token ou link do convite."), workspace: workspaceParam10 }
     },
     ({ convite, workspace }) => executar(async () => {
       const ctx = await contexto(workspace);
@@ -44099,7 +43542,7 @@ ${linhas.join("\n")}`;
         membro: external_exports.string().describe("Nome, e-mail ou uid."),
         papel: external_exports.enum(["membro", "admin"]).optional(),
         remover: external_exports.boolean().optional(),
-        workspace: workspaceParam11
+        workspace: workspaceParam10
       }
     },
     ({ membro, papel, remover, workspace }) => executar(async () => {
@@ -44135,7 +43578,7 @@ ${linhas.join("\n")}`;
     {
       title: "Renomear a workspace",
       description: "Muda o nome da workspace (equipe) para todos os membros. S\xF3 dono/admin.",
-      inputSchema: { nome: external_exports.string().min(1), workspace: workspaceParam11 }
+      inputSchema: { nome: external_exports.string().min(1), workspace: workspaceParam10 }
     },
     ({ nome, workspace }) => executar(async () => {
       const ctx = await contexto(workspace);
@@ -44163,12 +43606,12 @@ async function exigirAdmin(ctx) {
     throw new GliaToolError(`S\xF3 o dono ou um admin de ${ctx.wsName} faz isso \u2014 voc\xEA \xE9 ${eu ? PAPEL[eu.role] : "membro"}.`);
   }
 }
-var workspaceParam11, PAPEL;
+var workspaceParam10, PAPEL;
 var init_workspace2 = __esm({
   "mcp/src/tools/workspace.ts"() {
     "use strict";
     init_zod();
-    init_queries5();
+    init_queries4();
     init_login();
     init_session();
     init_workspace();
@@ -44176,7 +43619,7 @@ var init_workspace2 = __esm({
     init_format2();
     init_glia();
     init_comum();
-    workspaceParam11 = external_exports.string().optional().describe("Nome ou id da workspace. Opcional quando voc\xEA est\xE1 em uma s\xF3 (ou GLIA_WORKSPACE est\xE1 definida).");
+    workspaceParam10 = external_exports.string().optional().describe("Nome ou id da workspace. Opcional quando voc\xEA est\xE1 em uma s\xF3 (ou GLIA_WORKSPACE est\xE1 definida).");
     PAPEL = { owner: "dono", admin: "admin", member: "membro" };
   }
 });
@@ -44193,7 +43636,6 @@ function registerAll(server) {
   registerAnotacaoTools(server);
   registerSugestaoTools(server);
   registerStatusTools(server);
-  registerChatTools(server);
   registerNotificacaoTools(server);
   registerBuscaTools(server);
 }
@@ -44202,7 +43644,6 @@ var init_tools = __esm({
     "use strict";
     init_anotacoes();
     init_busca();
-    init_chat();
     init_fases();
     init_notificacoes();
     init_projetos();
